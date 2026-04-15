@@ -1,0 +1,3733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Modern Fitness Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0f0f23;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --accent: #0f4c75;
+            --accent-bright: #3282b8;
+            --text-primary: #ffffff;
+            --text-secondary: #b8bcc8;
+            --success: #00d4aa;
+            --warning: #ffa500;
+            --danger: #ff4757;
+            --border: #2a2a4e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: var(--bg-card);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--accent-bright), var(--success));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 1.1em;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--accent-bright);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stat-item {
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--accent-bright);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-bright);
+            box-shadow: 0 0 0 2px rgba(50, 130, 184, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--accent), var(--accent-bright));
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(50, 130, 184, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, var(--success), #00b894);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, var(--danger), #ff3838);
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, var(--warning), #ff8c00);
+        }
+
+        .progress-bar {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(45deg, var(--accent), var(--accent-bright));
+            height: 100%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: var(--accent);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-bright);
+        }
+
+        .workout-day {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            transition: border-color 0.3s ease;
+        }
+
+        .workout-day:hover {
+            border-color: var(--accent-bright);
+        }
+
+        .workout-day.completed {
+            border-color: var(--success);
+            background: rgba(0, 212, 170, 0.1);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .day-name {
+            font-weight: bold;
+            color: var(--accent-bright);
+        }
+
+        .workout-exercises {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .score-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .score-item {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .score-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .score-label {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .score-high { color: var(--success); }
+        .score-medium { color: var(--warning); }
+        .score-low { color: var(--danger); }
+
+        .food-item {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+
+        .food-name {
+            font-weight: 500;
+        }
+
+        .food-calories {
+            color: var(--accent-bright);
+            font-weight: bold;
+        }
+
+        .food-label {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .label-eat { background: var(--success); color: white; }
+        .label-limit { background: var(--warning); color: white; }
+        .label-avoid { background: var(--danger); color: white; }
+
+        .challenge-card {
+            background: linear-gradient(45deg, var(--accent), var(--accent-bright));
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .challenge-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .challenge-text {
+            font-size: 1.1em;
+            line-height: 1.4;
+        }
+
+        .chart-container {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            height: 300px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .chart-bar {
+            width: 30px;
+            background: linear-gradient(to top, var(--accent), var(--accent-bright));
+            border-radius: 5px 5px 0 0;
+            transition: height 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .chart-bar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(50, 130, 184, 0.4);
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8em;
+            color: var(--text-secondary);
+        }
+
+        .chart-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7em;
+            color: var(--accent-bright);
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .chart-bar:hover .chart-value {
+            opacity: 1;
+        }
+
+        /* Advanced Progress Graph */
+        .progress-graph {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .graph-canvas {
+            width: 100%;
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .graph-line {
+            stroke: var(--accent-bright);
+            stroke-width: 3;
+            fill: none;
+            filter: drop-shadow(0 0 10px rgba(50, 130, 184, 0.5));
+        }
+
+        .graph-area {
+            fill: url(#gradient);
+            opacity: 0.3;
+        }
+
+        .graph-point {
+            fill: var(--accent-bright);
+            stroke: var(--bg-secondary);
+            stroke-width: 2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .graph-point:hover {
+            r: 8;
+            fill: var(--success);
+        }
+
+        /* Challenge Modes */
+        .challenge-modes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .challenge-mode {
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-mode:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .challenge-mode.active {
+            border-color: var(--success);
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.1), var(--bg-secondary));
+        }
+
+        .challenge-mode.elite {
+            border-color: #ffd700;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), var(--bg-secondary));
+        }
+
+        .challenge-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .challenge-name {
+            font-weight: bold;
+            color: var(--accent-bright);
+            margin-bottom: 5px;
+        }
+
+        .challenge-desc {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+        }
+
+        .challenge-difficulty {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .difficulty-easy { background: var(--success); color: white; }
+        .difficulty-medium { background: var(--warning); color: white; }
+        .difficulty-hard { background: var(--danger); color: white; }
+        .difficulty-extreme { background: linear-gradient(45deg, #ff0000, #ff00ff); color: white; }
+
+        /* Attractive Fitness Features */
+        .fitness-showcase {
+            background: linear-gradient(135deg, var(--bg-primary), var(--bg-card));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fitness-showcase::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(50, 130, 184, 0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .showcase-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .showcase-title {
+            font-size: 2em;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--accent-bright), var(--success));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .showcase-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1em;
+        }
+
+        .fitness-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .fitness-feature {
+            background: rgba(22, 33, 62, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .fitness-feature:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border-color: var(--accent-bright);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            color: var(--accent-bright);
+            margin-bottom: 10px;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .feature-stats {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.8em;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            color: var(--accent-bright);
+            font-weight: bold;
+        }
+
+        /* Animated Progress Rings */
+        .progress-ring {
+            width: 120px;
+            height: 120px;
+            margin: 20px auto;
+        }
+
+        .progress-ring-circle {
+            stroke: var(--bg-secondary);
+            stroke-width: 8;
+            fill: transparent;
+        }
+
+        .progress-ring-progress {
+            stroke: var(--accent-bright);
+            stroke-width: 8;
+            fill: transparent;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .progress-ring-text {
+            text-anchor: middle;
+            dominant-baseline: middle;
+            font-size: 1.5em;
+            font-weight: bold;
+            fill: var(--accent-bright);
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .leaderboard-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--accent-bright);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .leaderboard-rank {
+            width: 30px;
+            height: 30px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .leaderboard-rank.gold {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: var(--bg-primary);
+        }
+
+        .leaderboard-rank.silver {
+            background: linear-gradient(45deg, #c0c0c0, #e8e8e8);
+            color: var(--bg-primary);
+        }
+
+        .leaderboard-rank.bronze {
+            background: linear-gradient(45deg, #cd7f32, #e4a853);
+            color: white;
+        }
+
+        .leaderboard-name {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .leaderboard-score {
+            font-weight: bold;
+            color: var(--accent-bright);
+        }
+
+        .coach-message {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-bright);
+        }
+
+        .coach-title {
+            font-weight: bold;
+            color: var(--accent-bright);
+            margin-bottom: 10px;
+        }
+
+        .coach-text {
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .daily-log {
+            max-height: 300px;
+            overflow-y: auto;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .log-entry {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .log-date {
+            font-weight: bold;
+            color: var(--accent-bright);
+            margin-bottom: 5px;
+        }
+
+        .log-details {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-bright);
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--danger); }
+        .toast.warning { border-color: var(--warning); }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .score-display {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: var(--bg-card);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-container.minimized {
+            height: 60px;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(45deg, var(--accent), var(--accent-bright));
+            padding: 15px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .chatbot-title {
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: var(--bg-secondary);
+            border-radius: 0 0 15px 15px;
+        }
+
+        .chatbot-input {
+            padding: 15px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+        }
+
+        .chatbot-input button {
+            padding: 10px 15px;
+            background: var(--accent-bright);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message.user {
+            background: var(--accent);
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.bot {
+            background: var(--bg-primary);
+            margin-right: auto;
+        }
+
+        .message-time {
+            font-size: 0.7em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        /* Best Fitness Feature Styles */
+        .elite-badge {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: var(--bg-primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .feature-highlight {
+            background: linear-gradient(45deg, var(--bg-primary), var(--bg-card));
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-highlight::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            border-radius: 15px;
+            z-index: -1;
+            animation: shimmer 2s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .achievement-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-card);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
+
+        .achievement-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .achievement-description {
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .achievement-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .chatbot-container {
+                width: 300px;
+                height: 450px;
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">FitTrack Pro</div>
+            <div class="tagline">Transform Your Body, Track Your Progress</div>
+        </header>
+
+        <!-- Attractive Fitness Features Showcase -->
+        <div class="fitness-showcase">
+            <div class="showcase-header">
+                <div class="showcase-title">🔥 Premium Fitness Features</div>
+                <div class="showcase-subtitle">Transform your body with cutting-edge tools</div>
+            </div>
+            <div class="fitness-features">
+                <div class="fitness-feature">
+                    <div class="feature-icon">💪</div>
+                    <div class="feature-title">Smart Workout</div>
+                    <div class="feature-description">AI-powered workout plans that adapt to your progress and goals</div>
+                    <div class="feature-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Workouts Completed:</span>
+                            <span class="stat-value" id="workoutCount">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Success Rate:</span>
+                            <span class="stat-value" id="workoutSuccess">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fitness-feature">
+                    <div class="feature-icon">🍎</div>
+                    <div class="feature-title">Nutrition AI</div>
+                    <div class="feature-description">Personalized meal plans and calorie tracking with smart suggestions</div>
+                    <div class="feature-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Meals Tracked:</span>
+                            <span class="stat-value" id="mealsTracked">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Calories Tracked:</span>
+                            <span class="stat-value" id="caloriesTracked">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fitness-feature">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Progress Analytics</div>
+                    <div class="feature-description">Advanced analytics and insights to optimize your transformation</div>
+                    <div class="feature-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Days Tracked:</span>
+                            <span class="stat-value" id="daysTracked">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Consistency:</span>
+                            <span class="stat-value" id="consistencyRate">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fitness-feature">
+                    <div class="feature-icon">🏆</div>
+                    <div class="feature-title">Achievement System</div>
+                    <div class="feature-description">Unlock badges and rewards as you reach your fitness milestones</div>
+                    <div class="feature-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Achievements:</span>
+                            <span class="stat-value" id="achievementCount">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Total Points:</span>
+                            <span class="stat-value" id="totalPoints">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- User Profile -->
+            <div class="card">
+                <div class="card-title">
+                    <span> userProfile </span> User Profile
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="profileAge">--</div>
+                        <div class="stat-label">Age</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="profileWeight">--</div>
+                        <div class="stat-label">Weight (kg)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="profileWaist">--</div>
+                        <div class="stat-label">Waist (inches)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="profileGoal">--</div>
+                        <div class="stat-label">Months Goal</div>
+                    </div>
+                </div>
+                <div style="margin-top: 15px;">
+                    <button class="btn btn-success" onclick="showProfileSetup()">Setup Profile</button>
+                </div>
+            </div>
+
+            <!-- Daily Tracker -->
+            <div class="card">
+                <div class="card-title">
+                    <span> dailyTracker </span> Daily Tracker
+                </div>
+                <div class="form-group">
+                    <label for="steps">Steps</label>
+                    <input type="number" id="steps" placeholder="Enter steps">
+                </div>
+                <div class="form-group">
+                    <label for="gym">Gym Minutes</label>
+                    <input type="number" id="gym" placeholder="Enter gym minutes">
+                </div>
+                <div class="form-group">
+                    <label for="swimming">Swimming Minutes</label>
+                    <input type="number" id="swimming" placeholder="Enter swimming minutes">
+                </div>
+                <div class="form-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" id="weight" step="0.1" placeholder="Enter current weight">
+                </div>
+                <div class="form-group">
+                    <label for="waist">Waist (inches)</label>
+                    <input type="number" id="waist" step="0.1" placeholder="Enter current waist">
+                </div>
+                <button class="btn" onclick="saveDailyData()">Save Daily Data</button>
+            </div>
+
+            <!-- Food Analyzer -->
+            <div class="card">
+                <div class="card-title">
+                    <span> foodAnalyzer </span> Food Analyzer
+                </div>
+                <div class="form-group">
+                    <label for="foodInput">What did you eat?</label>
+                    <textarea id="foodInput" rows="3" placeholder="e.g., 2 roti, 1L coke, half bowl veg"></textarea>
+                </div>
+                <button class="btn btn-success" onclick="analyzeFood()">Analyze Food</button>
+                <div id="foodResults" class="hidden" style="margin-top: 20px;">
+                    <h4>Analysis Results:</h4>
+                    <div id="foodList"></div>
+                    <div style="margin-top: 15px; padding: 15px; background: var(--bg-secondary); border-radius: 8px;">
+                        <strong>Total Calories: <span id="totalCalories">0</span></strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Dashboard -->
+            <div class="card">
+                <div class="card-title">
+                    <span> progressChart </span> Progress Dashboard
+                </div>
+                <div class="chart-container">
+                    <div class="chart-bar" id="weightChart" style="height: 20%;">
+                        <span class="chart-value" id="weightChartValue">--kg</span>
+                        <span class="chart-label">Weight</span>
+                    </div>
+                    <div class="chart-bar" id="waistChart" style="height: 20%;">
+                        <span class="chart-value" id="waistChartValue">--"</span>
+                        <span class="chart-label">Waist</span>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="goalProgress" style="width: 0%;">0% to Goal</div>
+                    </div>
+                </div>
+                
+                <!-- Advanced Progress Graph -->
+                <div class="progress-graph">
+                    <h4 style="color: var(--accent-bright); margin-bottom: 15px;">📈 30-Day Progress Trend</h4>
+                    <div class="graph-canvas">
+                        <svg width="100%" height="100%" id="progressSvg">
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:var(--accent-bright);stop-opacity:0.8" />
+                                    <stop offset="100%" style="stop-color:var(--accent);stop-opacity:0.1" />
+                                </linearGradient>
+                            </defs>
+                            <path class="graph-area" d="" />
+                            <path class="graph-line" d="" />
+                            <g id="graphPoints"></g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workout System -->
+            <div class="card">
+                <div class="card-title">
+                    <span> workout </span> Weekly Workout Plan
+                </div>
+                <div id="workoutPlan">
+                    <div class="workout-day" data-day="monday">
+                        <div class="day-header">
+                            <span class="day-name">Monday</span>
+                            <input type="checkbox" class="workout-checkbox">
+                        </div>
+                        <div class="workout-exercises">Chest + Triceps + HIIT</div>
+                    </div>
+                    <div class="workout-day" data-day="tuesday">
+                        <div class="day-header">
+                            <span class="day-name">Tuesday</span>
+                            <input type="checkbox" class="workout-checkbox">
+                        </div>
+                        <div class="workout-exercises">Swimming + Core</div>
+                    </div>
+                    <div class="workout-day" data-day="wednesday">
+                        <div class="day-header">
+                            <span class="day-name">Wednesday</span>
+                            <input type="checkbox" class="workout-checkbox">
+                        </div>
+                        <div class="workout-exercises">Legs + Stair Cardio</div>
+                    </div>
+                    <div class="workout-day" data-day="thursday">
+                        <div class="day-header">
+                            <span class="day-name">Thursday</span>
+                            <input type="checkbox" class="workout-checkbox">
+                        </div>
+                        <div class="workout-exercises">Swimming + HIIT</div>
+                    </div>
+                    <div class="workout-day" data-day="friday">
+                        <div class="day-header">
+                            <span class="day-name">Friday</span>
+                            <input type="checkbox" class="workout-checkbox">
+                        </div>
+                        <div class="workout-exercises">Back + Biceps + Cardio</div>
+                    </div>
+                    <div class="workout-day" data-day="saturday">
+                        <div class="day-header">
+                            <span class="day-name">Saturday</span>
+                            <input type="checkbox" class="workout-checkbox">
+                        </div>
+                        <div class="workout-exercises">Swimming + Full Body Light</div>
+                    </div>
+                    <div class="workout-day" data-day="sunday">
+                        <div class="day-header">
+                            <span class="day-name">Sunday</span>
+                            <input type="checkbox" class="workout-checkbox">
+                        </div>
+                        <div class="workout-exercises">Walking + Recovery</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Checklist -->
+            <div class="card">
+                <div class="card-title">
+                    <span> checklist </span> Daily Checklist
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="cardioDone">
+                    <label for="cardioDone">Cardio Done (10,000 steps)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="gymDone">
+                    <label for="gymDone">Gym Workout Done</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="swimmingDone">
+                    <label for="swimmingDone">Swimming Done</label>
+                </div>
+                <button class="btn btn-success" onclick="updateChecklist()">Update Checklist</button>
+            </div>
+
+            <!-- AI Coach Panel -->
+            <div class="card">
+                <div class="card-title">
+                    <span> aiCoach </span> AI Coach Insights
+                </div>
+                <div id="coachAdvice">
+                    <div class="coach-message">
+                        <div class="coach-title">Today's Advice</div>
+                        <div class="coach-text">Start your day with the 10,000 steps cardio routine. This will boost your metabolism and prepare you for the gym session.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenge System -->
+            <div class="card">
+                <div class="card-title">
+                    <span> challenge </span> Challenge Modes
+                </div>
+                <div id="dailyChallenge" class="challenge-card">
+                    <div class="challenge-title">Daily Challenge</div>
+                    <div class="challenge-text">Complete 12,000 steps instead of 10,000</div>
+                </div>
+                <div id="weeklyChallenge" class="challenge-card">
+                    <div class="challenge-title">Weekly Challenge</div>
+                    <div class="challenge-text">No processed food for 7 days straight</div>
+                </div>
+                
+                <!-- Manual Challenges Section -->
+                <div style="margin-top: 20px;">
+                    <h4 style="color: var(--accent-bright); margin-bottom: 15px;">🎯 Create Your Own Challenge</h4>
+                    <div class="form-group">
+                        <input type="text" id="challengeName" placeholder="Challenge name..." style="width: 100%; padding: 10px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); margin-bottom: 10px;">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="challengeDescription" placeholder="Challenge description..." rows="2" style="width: 100%; padding: 10px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); margin-bottom: 10px; resize: vertical;"></textarea>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                        <select id="challengeDuration" style="padding: 10px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary);">
+                            <option value="1">1 Day</option>
+                            <option value="3">3 Days</option>
+                            <option value="7">1 Week</option>
+                            <option value="14">2 Weeks</option>
+                            <option value="30">1 Month</option>
+                        </select>
+                        <select id="challengeDifficulty" style="padding: 10px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary);">
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                            <option value="extreme">Extreme</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-success" onclick="createManualChallenge()" style="width: 100%;">Create Challenge</button>
+                </div>
+                
+                <!-- Active Manual Challenges -->
+                <div style="margin-top: 20px;">
+                    <h4 style="color: var(--accent-bright); margin-bottom: 15px;">🔥 Your Active Challenges</h4>
+                    <div id="manualChallenges" style="max-height: 300px; overflow-y: auto;">
+                        <div style="text-align: center; color: var(--text-secondary); padding: 20px;">
+                            No active challenges. Create your first challenge above!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Challenge Modes -->
+                <div class="challenge-modes" style="margin-top: 20px;">
+                    <div class="challenge-mode" onclick="selectChallenge('beginner')">
+                        <div class="challenge-difficulty difficulty-easy">EASY</div>
+                        <div class="challenge-icon">🌱</div>
+                        <div class="challenge-name">Beginner</div>
+                        <div class="challenge-desc">Start your fitness journey</div>
+                    </div>
+                    <div class="challenge-mode active" onclick="selectChallenge('warrior')">
+                        <div class="challenge-difficulty difficulty-medium">MEDIUM</div>
+                        <div class="challenge-icon">⚔️</div>
+                        <div class="challenge-name">Warrior</div>
+                        <div class="challenge-desc">Balanced training plan</div>
+                    </div>
+                    <div class="challenge-mode" onclick="selectChallenge('beast')">
+                        <div class="challenge-difficulty difficulty-hard">HARD</div>
+                        <div class="challenge-icon">🦁</div>
+                        <div class="challenge-name">Beast Mode</div>
+                        <div class="challenge-desc">Intense workouts daily</div>
+                    </div>
+                    <div class="challenge-mode elite" onclick="selectChallenge('legend')">
+                        <div class="challenge-difficulty difficulty-extreme">EXTREME</div>
+                        <div class="challenge-icon">👑</div>
+                        <div class="challenge-name">Legend</div>
+                        <div class="challenge-desc">Elite transformation</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Score System -->
+            <div class="card">
+                <div class="card-title">
+                    <span> score </span> Daily Performance Scores
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                        <div class="checklist-item">
+                            <input type="checkbox" id="dietTaskDone">
+                            <label for="dietTaskDone">Healthy Diet Today</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="workoutTaskDone">
+                            <label for="workoutTaskDone">Workout Completed</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="stepsTaskDone">
+                            <label for="stepsTaskDone">10,000+ Steps</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="swimmingTaskDone">
+                            <label for="swimmingTaskDone">Swimming Done</label>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" onclick="calculateDailyScores()">Calculate Today's Score</button>
+                </div>
+                <div class="score-display">
+                    <div class="score-item">
+                        <div class="score-value" id="dietScore">0/10</div>
+                        <div class="score-label">Diet</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-value" id="workoutScore">0/10</div>
+                        <div class="score-label">Workout</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-value" id="disciplineScore">0/10</div>
+                        <div class="score-label">Discipline</div>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: var(--bg-secondary); border-radius: 8px; border: 1px solid var(--border);">
+                    <h4 style="color: var(--accent-bright); margin-bottom: 10px;">📊 Score Calculation</h4>
+                    <div style="font-size: 0.9em; color: var(--text-secondary); line-height: 1.5;">
+                        <div>• <strong>Diet Score</strong>: Based on healthy diet completion (0-10 points)</div>
+                        <div>• <strong>Workout Score</strong>: Based on gym + swimming completion (0-10 points)</div>
+                        <div>• <strong>Discipline Score</strong>: Based on steps + overall consistency (0-10 points)</div>
+                        <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
+                            <strong>Total Daily Score: <span id="totalDailyScore">0/30</span></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fat Loss Prediction -->
+            <div class="card">
+                <div class="card-title">
+                    <span> prediction </span> Fat Loss Prediction
+                </div>
+                <div class="coach-message">
+                    <div class="coach-title">Expected Results</div>
+                    <div class="coach-text" id="predictionText">
+                        <strong>After 7 days:</strong> Weight: -- kg, Waist: -- inches<br>
+                        <strong>After 30 days:</strong> Weight: -- kg, Waist: -- inches<br>
+                        <small>Start tracking your data to see predictions</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best Fitness Feature - Elite Status -->
+            <div class="card feature-highlight">
+                <div class="elite-badge">⭐ ELITE FEATURE</div>
+                <div class="card-title">
+                    <span> elite </span> Elite Transformation Program
+                </div>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🏆</div>
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">ELITE ATHLETE MODE</h3>
+                    <p style="color: var(--text-secondary);">Unlock advanced features and personalized coaching</p>
+                </div>
+                <div class="form-group">
+                    <label for="eliteGoal">Select Elite Goal:</label>
+                    <select id="eliteGoal" style="width: 100%; padding: 12px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary);">
+                        <option value="shredded">Get Shredded (6% Body Fat)</option>
+                        <option value="athletic">Athletic Build (12% Body Fat)</option>
+                        <option value="muscle">Muscle Gain (Bulking)</option>
+                        <option value="endurance">Endurance Beast</option>
+                    </select>
+                </div>
+                <button class="btn" style="background: linear-gradient(45deg, #ffd700, #ffed4e); color: var(--bg-primary);" onclick="activateEliteMode()">Activate Elite Mode</button>
+                <div id="eliteStats" style="margin-top: 20px; display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%; background: linear-gradient(45deg, #ffd700, #ffed4e);" id="eliteProgress">0%</div>
+                    </div>
+                    <p style="text-align: center; margin-top: 10px; color: #ffd700;">Elite Progress: <span id="eliteProgressText">0%</span></p>
+                </div>
+            </div>
+
+            <!-- Daily Log -->
+            <div class="card">
+                <div class="card-title">
+                    <span> log </span> Daily Log
+                </div>
+                <div class="daily-log" id="dailyLog">
+                    <div class="log-entry">
+                        <div class="log-date">No Data Yet</div>
+                        <div class="log-details">Start tracking your daily activities to see your log here</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Rings Dashboard -->
+            <div class="card">
+                <div class="card-title">
+                    <span> rings </span> Daily Progress Rings
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 15px;">
+                        <button class="btn" onclick="setRingView('daily')" id="dailyViewBtn" style="background: var(--accent-bright);">Today</button>
+                        <button class="btn" onclick="setRingView('weekly')" id="weeklyViewBtn">This Week</button>
+                        <button class="btn" onclick="setRingView('monthly')" id="monthlyViewBtn">This Month</button>
+                    </div>
+                    <div style="text-align: center; color: var(--text-secondary); font-size: 0.9em;">
+                        <span id="ringViewLabel">Showing today's progress</span>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+                    <div>
+                        <svg class="progress-ring" viewBox="0 0 120 120">
+                            <circle class="progress-ring-circle" cx="60" cy="60" r="52" />
+                            <circle class="progress-ring-progress" id="workoutRing" cx="60" cy="60" r="52" 
+                                stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+                            <text class="progress-ring-text" id="workoutRingText" x="60" y="60">0%</text>
+                        </svg>
+                        <div style="text-align: center; color: var(--accent-bright); font-weight: bold;">Workout</div>
+                        <div style="text-align: center; color: var(--text-secondary); font-size: 0.8em; margin-top: 5px;" id="workoutRingDetail">0/10 tasks</div>
+                    </div>
+                    <div>
+                        <svg class="progress-ring" viewBox="0 0 120 120">
+                            <circle class="progress-ring-circle" cx="60" cy="60" r="52" />
+                            <circle class="progress-ring-progress" id="nutritionRing" cx="60" cy="60" r="52" 
+                                stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+                            <text class="progress-ring-text" id="nutritionRingText" x="60" y="60">0%</text>
+                        </svg>
+                        <div style="text-align: center; color: var(--accent-bright); font-weight: bold;">Nutrition</div>
+                        <div style="text-align: center; color: var(--text-secondary); font-size: 0.8em; margin-top: 5px;" id="nutritionRingDetail">0/10 tasks</div>
+                    </div>
+                    <div>
+                        <svg class="progress-ring" viewBox="0 0 120 120">
+                            <circle class="progress-ring-circle" cx="60" cy="60" r="52" />
+                            <circle class="progress-ring-progress" id="consistencyRing" cx="60" cy="60" r="52" 
+                                stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+                            <text class="progress-ring-text" id="consistencyRingText" x="60" y="60">0%</text>
+                        </svg>
+                        <div style="text-align: center; color: var(--accent-bright); font-weight: bold;">Consistency</div>
+                        <div style="text-align: center; color: var(--text-secondary); font-size: 0.8em; margin-top: 5px;" id="consistencyRingDetail">0/10 tasks</div>
+                    </div>
+                    <div>
+                        <svg class="progress-ring" viewBox="0 0 120 120">
+                            <circle class="progress-ring-circle" cx="60" cy="60" r="52" />
+                            <circle class="progress-ring-progress" id="goalRing" cx="60" cy="60" r="52" 
+                                stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+                            <text class="progress-ring-text" id="goalRingText" x="60" y="60">0%</text>
+                        </svg>
+                        <div style="text-align: center; color: var(--accent-bright); font-weight: bold;">Goal Progress</div>
+                        <div style="text-align: center; color: var(--text-secondary); font-size: 0.8em; margin-top: 5px;" id="goalRingDetail">0% complete</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motion Tracker -->
+            <div class="card">
+                <div class="card-title">
+                    <span> tracker </span> Motion Tracker
+                </div>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 3em; font-weight: bold; color: var(--accent-bright); margin-bottom: 10px;">
+                        <span id="stepCount">0</span>
+                    </div>
+                    <div style="color: var(--text-secondary); margin-bottom: 20px;">Steps Tracked</div>
+                    <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+                        <button class="btn btn-success" id="startTracking" onclick="toggleMotionTracking()">Start Tracking</button>
+                        <button class="btn btn-warning" onclick="resetStepCounter()">Reset</button>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                        <div style="background: var(--bg-secondary); padding: 15px; border-radius: 10px; border: 1px solid var(--border);">
+                            <div style="color: var(--text-secondary); font-size: 0.8em;">Distance</div>
+                            <div style="color: var(--accent-bright); font-weight: bold; font-size: 1.2em;" id="distanceTracked">0 km</div>
+                        </div>
+                        <div style="background: var(--bg-secondary); padding: 15px; border-radius: 10px; border: 1px solid var(--border);">
+                            <div style="color: var(--text-secondary); font-size: 0.8em;">Calories</div>
+                            <div style="color: var(--accent-bright); font-weight: bold; font-size: 1.2em;" id="caloriesBurned">0 cal</div>
+                        </div>
+                        <div style="background: var(--bg-secondary); padding: 15px; border-radius: 10px; border: 1px solid var(--border);">
+                            <div style="color: var(--text-secondary); font-size: 0.8em;">Active Time</div>
+                            <div style="color: var(--accent-bright); font-weight: bold; font-size: 1.2em;" id="activeTime">00:00</div>
+                        </div>
+                        <div style="background: var(--bg-secondary); padding: 15px; border-radius: 10px; border: 1px solid var(--border);">
+                            <div style="color: var(--text-secondary); font-size: 0.8em;">Speed</div>
+                            <div style="color: var(--accent-bright); font-weight: bold; font-size: 1.2em;" id="avgSpeed">0 km/h</div>
+                        </div>
+                    </div>
+                    <div style="background: var(--bg-secondary); padding: 15px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <span style="color: var(--text-secondary);">Motion Status</span>
+                            <span id="motionStatus" style="color: var(--danger); font-weight: bold;">Inactive</span>
+                        </div>
+                        <div style="height: 60px; background: var(--bg-primary); border-radius: 5px; position: relative; overflow: hidden;">
+                            <canvas id="motionGraph" width="100%" height="100%" style="width: 100%; height: 100%;"></canvas>
+                        </div>
+                    </div>
+                    <div style="background: var(--bg-secondary); padding: 15px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 15px;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 15px;">
+                            <div>
+                                <div style="color: var(--text-secondary); font-size: 0.7em;">Accelerometer</div>
+                                <div style="color: var(--accent-bright); font-weight: bold; font-size: 0.9em;" id="accelStatus">Ready</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--text-secondary); font-size: 0.7em;">Gyroscope</div>
+                                <div style="color: var(--accent-bright); font-weight: bold; font-size: 0.9em;" id="gyroStatus">Ready</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--text-secondary); font-size: 0.7em;">Motion API</div>
+                                <div style="color: var(--accent-bright); font-weight: bold; font-size: 0.9em;" id="motionApiStatus">Ready</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--text-secondary); font-size: 0.7em;">Sensitivity</div>
+                                <div style="color: var(--accent-bright); font-weight: bold; font-size: 0.9em;" id="sensitivityLevel">Medium</div>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <select id="sensitivitySelect" style="padding: 8px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 5px; color: var(--text-primary); font-size: 0.8em;">
+                                <option value="low">Low Sensitivity</option>
+                                <option value="medium" selected>Medium Sensitivity</option>
+                                <option value="high">High Sensitivity</option>
+                                <option value="ultra">Ultra Sensitivity</option>
+                            </select>
+                            <select id="trackingMode" style="padding: 8px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 5px; color: var(--text-primary); font-size: 0.8em;">
+                                <option value="auto">Auto-Detect</option>
+                                <option value="walk">Walking</option>
+                                <option value="run">Running</option>
+                                <option value="general">General Movement</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.8em; color: var(--text-secondary); line-height: 1.4;">
+                        <div>📱 <strong>Accelerometer</strong>: Detects movement and acceleration (main sensor for steps)</div>
+                        <div>🔄 <strong>Gyroscope</strong>: Tracks rotation and orientation for improved accuracy</div>
+                        <div>⚡ <strong>DeviceMotion API</strong>: Provides comprehensive acceleration data</div>
+                        <div>🎯 <strong>Smart Detection</strong>: AI-powered step pattern recognition</div>
+                        <div>🔋 <strong>Battery Optimized</strong>: Efficient sensor usage for longer tracking</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="card">
+                <div class="card-title">
+                    <span> leaderboard </span> Top Performers
+                </div>
+                <div class="leaderboard" id="leaderboard">
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">--</div>
+                        <div class="leaderboard-name">Start tracking to see your rank</div>
+                        <div class="leaderboard-score">0 pts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Chatbot -->
+    <div id="chatbot" class="chatbot-container minimized">
+        <div class="chatbot-header" onclick="toggleChatbot()">
+            <div class="chatbot-title">
+                <span>💬</span> FitBot Coach
+            </div>
+            <span id="chatToggle">▲</span>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot">
+                <div>👋 Hey! I'm your personal fitness coach! I can help you with:</div>
+                <div>• Workout plans and exercises</div>
+                <div>• Nutrition advice</div>
+                <div>• Motivation and tips</div>
+                <div>• Progress tracking</div>
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything..." onkeypress="handleChatInput(event)">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <!-- Achievement Popup -->
+    <div id="achievementPopup" class="achievement-popup">
+        <div class="achievement-icon">🏆</div>
+        <div class="achievement-title">Achievement Unlocked!</div>
+        <div class="achievement-description" id="achievementDescription">You've reached a new milestone!</div>
+        <button class="btn" style="background: linear-gradient(45deg, #ffd700, #ffed4e); color: var(--bg-primary);" onclick="closeAchievement()">Awesome!</button>
+    </div>
+
+    <script>
+        // Food Database
+        const foodDatabase = {
+            'roti': { calories: 70, type: 'eat', serving: '1 piece' },
+            'rice': { calories: 130, type: 'limit', serving: '1 cup' },
+            'dal': { calories: 120, type: 'eat', serving: '1 bowl' },
+            'vegetable': { calories: 35, type: 'eat', serving: '1 cup' },
+            'veg': { calories: 35, type: 'eat', serving: '1 cup' },
+            'chicken': { calories: 165, type: 'eat', serving: '100g' },
+            'egg': { calories: 70, type: 'eat', serving: '1 egg' },
+            'paneer': { calories: 280, type: 'limit', serving: '100g' },
+            'curd': { calories: 60, type: 'eat', serving: '1 cup' },
+            'milk': { calories: 150, type: 'eat', serving: '1 glass' },
+            'banana': { calories: 105, type: 'limit', serving: '1 medium' },
+            'apple': { calories: 95, type: 'eat', serving: '1 medium' },
+            'orange': { calories: 60, type: 'eat', serving: '1 medium' },
+            'coke': { calories: 140, type: 'avoid', serving: '1L' },
+            'cola': { calories: 140, type: 'avoid', serving: '1L' },
+            'soda': { calories: 140, type: 'avoid', serving: '1L' },
+            'juice': { calories: 110, type: 'limit', serving: '1 glass' },
+            'bread': { calories: 80, type: 'limit', serving: '1 slice' },
+            'butter': { calories: 100, type: 'avoid', serving: '1 tbsp' },
+            'ghee': { calories: 120, type: 'avoid', serving: '1 tbsp' },
+            'sugar': { calories: 50, type: 'avoid', serving: '1 tsp' },
+            'oats': { calories: 150, type: 'eat', serving: '1 cup' },
+            'salad': { calories: 50, type: 'eat', serving: '1 bowl' },
+            'nuts': { calories: 170, type: 'limit', serving: '1 oz' },
+            'protein': { calories: 120, type: 'eat', serving: '1 scoop' },
+            'shake': { calories: 120, type: 'eat', serving: '1 scoop' },
+            'pizza': { calories: 285, type: 'avoid', serving: '1 slice' },
+            'burger': { calories: 540, type: 'avoid', serving: '1 burger' },
+            'fries': { calories: 365, type: 'avoid', serving: '1 serving' }
+        };
+
+        // Initialize app
+        let appData = {
+            profile: {
+                age: null,
+                weight: null,
+                waist: null,
+                goalMonths: null
+            },
+            dailyData: [],
+            currentWeight: null,
+            currentWaist: null,
+            workoutProgress: {},
+            checklist: {},
+            scores: {
+                diet: 0,
+                workout: 0,
+                discipline: 0
+            },
+            dailyScores: {},
+            stats: {
+                workoutsCompleted: 0,
+                mealsTracked: 0,
+                caloriesTracked: 0,
+                achievements: 0,
+                totalPoints: 0
+            },
+            manualChallenges: []
+        };
+
+        // Load data from localStorage
+        function loadData() {
+            const savedData = localStorage.getItem('fitnessTrackerData');
+            if (savedData) {
+                appData = JSON.parse(savedData);
+                updateUI();
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('fitnessTrackerData', JSON.stringify(appData));
+        }
+
+        // Save daily data
+        function saveDailyData() {
+            const steps = document.getElementById('steps').value;
+            const gym = document.getElementById('gym').value;
+            const swimming = document.getElementById('swimming').value;
+            const weight = document.getElementById('weight').value;
+            const waist = document.getElementById('waist').value;
+
+            if (!steps || !gym || !swimming) {
+                showToast('Please fill in all activity fields', 'warning');
+                return;
+            }
+
+            const today = new Date().toLocaleDateString();
+            const dailyEntry = {
+                date: today,
+                steps: parseInt(steps),
+                gym: parseInt(gym),
+                swimming: parseInt(swimming),
+                weight: weight ? parseFloat(weight) : appData.currentWeight,
+                waist: waist ? parseFloat(waist) : appData.currentWaist
+            };
+
+            // Update current values
+            if (weight) appData.currentWeight = parseFloat(weight);
+            if (waist) appData.currentWaist = parseFloat(waist);
+
+            // Add to daily data
+            appData.dailyData.push(dailyEntry);
+            
+            // Update stats
+            appData.stats.workoutsCompleted++;
+            appData.stats.totalPoints += parseInt(steps) + parseInt(gym) + parseInt(swimming);
+            
+            // Keep only last 30 days
+            if (appData.dailyData.length > 30) {
+                appData.dailyData = appData.dailyData.slice(-30);
+            }
+
+            saveData();
+            updateUI();
+            showToast('Daily data saved successfully!', 'success');
+            
+            // Clear inputs
+            document.getElementById('steps').value = '';
+            document.getElementById('gym').value = '';
+            document.getElementById('swimming').value = '';
+            document.getElementById('weight').value = '';
+            document.getElementById('waist').value = '';
+        }
+
+        // Analyze food
+        function analyzeFood() {
+            const foodInput = document.getElementById('foodInput').value.toLowerCase();
+            if (!foodInput) {
+                showToast('Please enter what you ate', 'warning');
+                return;
+            }
+
+            const foodItems = parseFoodInput(foodInput);
+            let totalCalories = 0;
+            let foodHTML = '';
+
+            foodItems.forEach(item => {
+                const analysis = analyzeFoodItem(item);
+                totalCalories += analysis.calories;
+                
+                foodHTML += `
+                    <div class="food-item">
+                        <span class="food-name">${item}</span>
+                        <span class="food-calories">${analysis.calories} cal</span>
+                        <span class="food-label label-${analysis.type}">${analysis.type}</span>
+                    </div>
+                `;
+            });
+
+            document.getElementById('foodList').innerHTML = foodHTML;
+            document.getElementById('totalCalories').textContent = totalCalories;
+            document.getElementById('foodResults').classList.remove('hidden');
+            
+            // Update stats
+            appData.stats.mealsTracked += foodItems.length;
+            appData.stats.caloriesTracked += totalCalories;
+            appData.stats.totalPoints += Math.round(totalCalories / 10);
+            
+            // Update diet score
+            updateDietScore(foodItems);
+            
+            saveData();
+            updateStatsDisplay();
+        }
+
+        // Parse food input
+        function parseFoodInput(input) {
+            const items = input.split(',').map(item => item.trim());
+            return items.filter(item => item.length > 0);
+        }
+
+        // Analyze individual food item
+        function analyzeFoodItem(item) {
+            let calories = 0;
+            let type = 'limit';
+            let quantity = 1;
+
+            // Extract quantity
+            const quantityMatch = item.match(/^(\d+)\s*(?:x\s*)?/);
+            if (quantityMatch) {
+                quantity = parseInt(quantityMatch[1]);
+            }
+
+            // Find food in database
+            for (let foodName in foodDatabase) {
+                if (item.includes(foodName)) {
+                    calories = foodDatabase[foodName].calories * quantity;
+                    type = foodDatabase[foodName].type;
+                    break;
+                }
+            }
+
+            // Default if not found
+            if (calories === 0) {
+                calories = 150 * quantity;
+                type = 'limit';
+            }
+
+            return { calories, type };
+        }
+
+        // Update diet score
+        function updateDietScore(foodItems) {
+            let goodFood = 0;
+            let badFood = 0;
+            
+            foodItems.forEach(item => {
+                const analysis = analyzeFoodItem(item);
+                if (analysis.type === 'eat') goodFood++;
+                else if (analysis.type === 'avoid') badFood++;
+            });
+
+            let score = 10;
+            if (badFood > 0) score -= badFood * 2;
+            if (goodFood > badFood) score += 2;
+            
+            appData.scores.diet = Math.max(0, Math.min(10, score));
+            saveData();
+            updateScores();
+        }
+
+        // Update checklist
+        function updateChecklist() {
+            const cardioDone = document.getElementById('cardioDone').checked;
+            const gymDone = document.getElementById('gymDone').checked;
+            const swimmingDone = document.getElementById('swimmingDone').checked;
+
+            appData.checklist = {
+                cardio: cardioDone,
+                gym: gymDone,
+                swimming: swimmingDone
+            };
+
+            // Update workout score
+            let workoutScore = 0;
+            if (cardioDone) workoutScore += 3;
+            if (gymDone) workoutScore += 4;
+            if (swimmingDone) workoutScore += 3;
+            
+            appData.scores.workout = workoutScore;
+            
+            // Update discipline score
+            let disciplineScore = 10;
+            if (!cardioDone) disciplineScore -= 3;
+            if (!gymDone) disciplineScore -= 4;
+            if (!swimmingDone) disciplineScore -= 3;
+            
+            appData.scores.discipline = Math.max(0, disciplineScore);
+
+            saveData();
+            updateScores();
+            updateCoachAdvice();
+            showToast('Checklist updated!', 'success');
+        }
+
+        // Update workout checkboxes
+        document.querySelectorAll('.workout-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const day = this.closest('.workout-day').dataset.day;
+                appData.workoutProgress[day] = this.checked;
+                
+                if (this.checked) {
+                    this.closest('.workout-day').classList.add('completed');
+                } else {
+                    this.closest('.workout-day').classList.remove('completed');
+                }
+                
+                saveData();
+                updateCoachAdvice();
+            });
+        });
+
+        // Update UI
+        function updateUI() {
+            updateScores();
+            updateCharts();
+            updateDailyLog();
+            updateWorkoutCheckboxes();
+            updateChecklistUI();
+            generateChallenges();
+            updateCoachAdvice();
+            updatePredictions();
+        }
+
+        // Profile Setup
+        function showProfileSetup() {
+            const age = prompt('Enter your age:');
+            const weight = prompt('Enter your current weight (kg):');
+            const waist = prompt('Enter your current waist measurement (inches):');
+            const goal = prompt('Enter your goal in months:');
+            
+            if (age && weight && waist && goal) {
+                appData.profile = {
+                    age: parseInt(age),
+                    weight: parseFloat(weight),
+                    waist: parseFloat(waist),
+                    goalMonths: parseInt(goal)
+                };
+                
+                appData.currentWeight = parseFloat(weight);
+                appData.currentWaist = parseFloat(waist);
+                
+                updateProfileDisplay();
+                saveData();
+                showToast('Profile setup complete! Start tracking your progress.', 'success');
+            }
+        }
+
+        function updateProfileDisplay() {
+            if (appData.profile.age) {
+                document.getElementById('profileAge').textContent = appData.profile.age;
+                document.getElementById('profileWeight').textContent = appData.profile.weight;
+                document.getElementById('profileWaist').textContent = appData.profile.waist;
+                document.getElementById('profileGoal').textContent = appData.profile.goalMonths;
+            }
+        }
+
+        // Calculate daily scores based on task completion
+        function calculateDailyScores() {
+            const dietTaskDone = document.getElementById('dietTaskDone').checked;
+            const workoutTaskDone = document.getElementById('workoutTaskDone').checked;
+            const stepsTaskDone = document.getElementById('stepsTaskDone').checked;
+            const swimmingTaskDone = document.getElementById('swimmingTaskDone').checked;
+            
+            // Calculate individual scores based on task completion
+            let dietScore = 0;
+            let workoutScore = 0;
+            let disciplineScore = 0;
+            
+            // Diet Score (0-10 points)
+            if (dietTaskDone) {
+                dietScore = 10;
+            } else {
+                dietScore = 0;
+            }
+            
+            // Workout Score (0-10 points) - based on gym + swimming
+            const workoutTasksCompleted = (workoutTaskDone ? 1 : 0) + (swimmingTaskDone ? 1 : 0);
+            workoutScore = workoutTasksCompleted * 5; // 5 points per workout task
+            
+            // Discipline Score (0-10 points) - based on steps + overall consistency
+            if (stepsTaskDone) {
+                disciplineScore = 5; // 5 points for steps
+            }
+            
+            // Additional discipline points for completing all tasks
+            const totalTasksCompleted = (dietTaskDone ? 1 : 0) + (workoutTaskDone ? 1 : 0) + (stepsTaskDone ? 1 : 0) + (swimmingTaskDone ? 1 : 0);
+            if (totalTasksCompleted === 4) {
+                disciplineScore += 5; // Bonus 5 points for perfect day
+            } else if (totalTasksCompleted === 3) {
+                disciplineScore += 3; // Bonus 3 points for 3/4 tasks
+            } else if (totalTasksCompleted === 2) {
+                disciplineScore += 1; // Bonus 1 point for 2/4 tasks
+            }
+            
+            // Update appData scores
+            appData.scores.diet = dietScore;
+            appData.scores.workout = workoutScore;
+            appData.scores.discipline = disciplineScore;
+            
+            // Save today's scores
+            const today = new Date().toLocaleDateString();
+            if (!appData.dailyScores) appData.dailyScores = {};
+            appData.dailyScores[today] = {
+                diet: dietScore,
+                workout: workoutScore,
+                discipline: disciplineScore,
+                total: dietScore + workoutScore + disciplineScore
+            };
+            
+            // Update display
+            updateScores();
+            
+            // Calculate and display total
+            const totalScore = dietScore + workoutScore + disciplineScore;
+            document.getElementById('totalDailyScore').textContent = `${totalScore}/30`;
+            
+            // Award points based on score
+            const pointsEarned = Math.round(totalScore * 10); // 10 points per score point
+            appData.stats.totalPoints += pointsEarned;
+            
+            // Show feedback
+            let feedback = '';
+            if (totalScore === 30) {
+                feedback = 'Perfect day! Maximum score achieved! +100 bonus points!';
+                appData.stats.totalPoints += 100;
+                showAchievement('Perfect Day!', 'You scored 30/30 today. Outstanding performance!');
+            } else if (totalScore >= 25) {
+                feedback = 'Excellent work! Very high score today!';
+            } else if (totalScore >= 20) {
+                feedback = 'Good job! Keep pushing for that perfect score!';
+            } else if (totalScore >= 15) {
+                feedback = 'Decent effort, but you can do better!';
+            } else if (totalScore >= 10) {
+                feedback = 'Need more consistency. Try to complete more tasks!';
+            } else {
+                feedback = 'Poor performance today. Tomorrow is a new chance to improve!';
+            }
+            
+            showToast(`Score calculated: ${totalScore}/30. ${feedback} +${pointsEarned} points earned!`, totalScore >= 20 ? 'success' : 'warning');
+            
+            // Update chatbot
+            if (chatbotOpen) {
+                addMessage(`Today's score: ${totalScore}/30. ${feedback} You earned ${pointsEarned} points. ${totalScore === 30 ? 'Perfect day! You\'re crushing your goals!' : 'Keep up the great work!'}`, 'bot');
+            }
+            
+            saveData();
+            updateStatsDisplay();
+            updateLeaderboard();
+            updateProgressRings();
+        }
+        
+        // Update scores display
+        function updateScores() {
+            const dietScore = document.getElementById('dietScore');
+            const workoutScore = document.getElementById('workoutScore');
+            const disciplineScore = document.getElementById('disciplineScore');
+
+            dietScore.textContent = `${appData.scores.diet}/10`;
+            workoutScore.textContent = `${appData.scores.workout}/10`;
+            disciplineScore.textContent = `${appData.scores.discipline}/10`;
+
+            // Update colors
+            dietScore.className = 'score-value ' + getScoreClass(appData.scores.diet);
+            workoutScore.className = 'score-value ' + getScoreClass(appData.scores.workout);
+            disciplineScore.className = 'score-value ' + getScoreClass(appData.scores.discipline);
+        }
+
+        // Update stats display
+        function updateStatsDisplay() {
+            document.getElementById('workoutCount').textContent = appData.stats.workoutsCompleted;
+            document.getElementById('workoutSuccess').textContent = appData.dailyData.length > 0 ? '100%' : '0%';
+            document.getElementById('mealsTracked').textContent = appData.stats.mealsTracked;
+            document.getElementById('caloriesTracked').textContent = appData.stats.caloriesTracked.toLocaleString();
+            document.getElementById('daysTracked').textContent = appData.dailyData.length;
+            document.getElementById('consistencyRate').textContent = appData.scores.discipline * 10 + '%';
+            document.getElementById('achievementCount').textContent = appData.stats.achievements;
+            document.getElementById('totalPoints').textContent = appData.stats.totalPoints.toLocaleString();
+        }
+
+        // Get score class
+        function getScoreClass(score) {
+            if (score >= 8) return 'score-high';
+            if (score >= 5) return 'score-medium';
+            return 'score-low';
+        }
+
+        // Update charts
+        function updateCharts() {
+            if (appData.dailyData.length === 0) return;
+
+            const latest = appData.dailyData[appData.dailyData.length - 1];
+            const initial = appData.dailyData[0] || { weight: 127, waist: 49 };
+
+            const weightLoss = initial.weight - latest.weight;
+            const waistLoss = initial.waist - latest.waist;
+
+            const maxLoss = 10; // Maximum expected loss
+            const weightHeight = Math.min(80, (weightLoss / maxLoss) * 80 + 20);
+            const waistHeight = Math.min(80, (waistLoss / maxLoss) * 80 + 20);
+
+            document.getElementById('weightChart').style.height = `${weightHeight}%`;
+            document.getElementById('waistChart').style.height = `${waistHeight}%`;
+        }
+
+        // Update daily log
+        function updateDailyLog() {
+            const logContainer = document.getElementById('dailyLog');
+            
+            if (appData.dailyData.length === 0) {
+                logContainer.innerHTML = `
+                    <div class="log-entry">
+                        <div class="log-date">Today</div>
+                        <div class="log-details">No data recorded yet</div>
+                    </div>
+                `;
+                return;
+            }
+
+            const recentEntries = appData.dailyData.slice(-5).reverse();
+            let logHTML = '';
+
+            recentEntries.forEach(entry => {
+                logHTML += `
+                    <div class="log-entry">
+                        <div class="log-date">${entry.date}</div>
+                        <div class="log-details">
+                            Steps: ${entry.steps} | Gym: ${entry.gym}min | Swimming: ${entry.swimming}min
+                            ${entry.weight ? ` | Weight: ${entry.weight}kg` : ''}
+                            ${entry.waist ? ` | Waist: ${entry.waist}"` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+
+            logContainer.innerHTML = logHTML;
+        }
+
+        // Update workout checkboxes
+        function updateWorkoutCheckboxes() {
+            document.querySelectorAll('.workout-checkbox').forEach(checkbox => {
+                const day = checkbox.closest('.workout-day').dataset.day;
+                checkbox.checked = appData.workoutProgress[day] || false;
+                
+                if (checkbox.checked) {
+                    checkbox.closest('.workout-day').classList.add('completed');
+                } else {
+                    checkbox.closest('.workout-day').classList.remove('completed');
+                }
+            });
+        }
+
+        // Update checklist UI
+        function updateChecklistUI() {
+            document.getElementById('cardioDone').checked = appData.checklist.cardio || false;
+            document.getElementById('gymDone').checked = appData.checklist.gym || false;
+            document.getElementById('swimmingDone').checked = appData.checklist.swimming || false;
+        }
+
+        // Generate challenges
+        function generateChallenges() {
+            const dailyChallenges = [
+                'Complete 12,000 steps instead of 10,000',
+                'No sugar or sweets today',
+                'Extra 15 minutes of cardio',
+                'Drink 3+ liters of water',
+                'No processed food today',
+                'Double your swimming time',
+                'Add 10 more minutes to gym workout',
+                'No cold drinks or soda'
+            ];
+
+            const weeklyChallenges = [
+                'No processed food for 7 days',
+                'Complete 100% of workouts',
+                'Lose 2kg this week',
+                '10,000+ steps every day',
+                'No sugar entire week',
+                'Swim 5+ times this week',
+                'No junk food for 7 days',
+                'Double workout on Friday'
+            ];
+
+            const dailyChallenge = dailyChallenges[Math.floor(Math.random() * dailyChallenges.length)];
+            const weeklyChallenge = weeklyChallenges[Math.floor(Math.random() * weeklyChallenges.length)];
+
+            document.querySelector('#dailyChallenge .challenge-text').textContent = dailyChallenge;
+            document.querySelector('#weeklyChallenge .challenge-text').textContent = weeklyChallenge;
+        }
+
+        // Update coach advice
+        function updateCoachAdvice() {
+            const advice = generateCoachAdvice();
+            document.getElementById('coachAdvice').innerHTML = `
+                <div class="coach-message">
+                    <div class="coach-title">Today's Advice</div>
+                    <div class="coach-text">${advice}</div>
+                </div>
+            `;
+        }
+
+        // Generate coach advice
+        function generateCoachAdvice() {
+            const cardioDone = appData.checklist.cardio;
+            const gymDone = appData.checklist.gym;
+            const swimmingDone = appData.checklist.swimming;
+            
+            const workoutScore = appData.scores.workout;
+            const dietScore = appData.scores.diet;
+            const disciplineScore = appData.scores.discipline;
+
+            if (workoutScore >= 8 && dietScore >= 8) {
+                return "Excellent performance! You're on track for great results. Keep pushing yourself and maintain this consistency.";
+            } else if (workoutScore < 5) {
+                return "Your workout completion is low. Focus on completing all three daily activities - cardio, gym, and swimming.";
+            } else if (dietScore < 5) {
+                return "Your diet needs improvement. Avoid processed foods and focus on clean eating. Remember, nutrition is 70% of your results.";
+            } else if (!cardioDone) {
+                return "Start your day with the 10,000 steps cardio routine. This will boost your metabolism and prepare you for the gym session.";
+            } else if (!gymDone) {
+                return "Don't skip your gym workout! Today's focus is on building strength. Give it your maximum effort.";
+            } else if (!swimmingDone) {
+                return "Swimming is crucial for your fat loss goals. It's low-impact but highly effective for burning calories.";
+            } else {
+                return "Good progress! To maximize results, ensure you're getting adequate sleep and staying hydrated throughout the day.";
+            }
+        }
+
+        // Update predictions
+        function updatePredictions() {
+            const avgScore = (appData.scores.diet + appData.scores.workout + appData.scores.discipline) / 3;
+            
+            let weeklyLoss = 0.5;
+            let monthlyLoss = 2;
+            
+            if (avgScore >= 8) {
+                weeklyLoss = 1.2;
+                monthlyLoss = 4.8;
+            } else if (avgScore >= 6) {
+                weeklyLoss = 0.8;
+                monthlyLoss = 3.2;
+            } else if (avgScore >= 4) {
+                weeklyLoss = 0.5;
+                monthlyLoss = 2;
+            } else {
+                weeklyLoss = 0.2;
+                monthlyLoss = 0.8;
+            }
+
+            const weight7Days = appData.currentWeight - (weeklyLoss / 7);
+            const weight30Days = appData.currentWeight - monthlyLoss;
+            const waist7Days = appData.currentWaist - (weeklyLoss * 0.4 / 7);
+            const waist30Days = appData.currentWaist - (monthlyLoss * 0.4);
+
+            const predictionHTML = `
+                <div class="coach-title">Expected Results</div>
+                <div class="coach-text">
+                    <strong>After 7 days:</strong> Weight: ${weight7Days.toFixed(1)} kg, Waist: ${waist7Days.toFixed(1)} inches<br>
+                    <strong>After 30 days:</strong> Weight: ${weight30Days.toFixed(1)} kg, Waist: ${waist30Days.toFixed(1)} inches<br>
+                    <small>Based on current consistency and performance</small>
+                </div>
+            `;
+
+            document.querySelector('.card:has([id="fatLossPrediction"]) .coach-message').innerHTML = predictionHTML;
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.style.display = 'block';
+
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize app on load
+        window.addEventListener('load', () => {
+            loadData();
+            
+            // Set today's date as default
+            const today = new Date().toLocaleDateString();
+            console.log('Fitness Tracker initialized for', today);
+        });
+
+        // Auto-save every 30 seconds
+        setInterval(() => {
+            saveData();
+        }, 30000);
+
+        // Chatbot Functions
+        let chatbotOpen = false;
+        let eliteMode = false;
+        let eliteProgress = 0;
+
+        function toggleChatbot() {
+            const chatbot = document.getElementById('chatbot');
+            const toggle = document.getElementById('chatToggle');
+            
+            chatbotOpen = !chatbotOpen;
+            
+            if (chatbotOpen) {
+                chatbot.classList.remove('minimized');
+                toggle.textContent = '>';
+            } else {
+                chatbot.classList.add('minimized');
+                toggle.textContent = '>';
+            }
+        }
+
+        function handleChatInput(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Generate bot response
+            setTimeout(() => {
+                const response = generateBotResponse(message);
+                addMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                <div>${text}</div>
+                <div class="message-time">${time}</div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function generateBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Workout related queries
+            if (lowerMessage.includes('workout') || lowerMessage.includes('exercise') || lowerMessage.includes('gym')) {
+                return `Great question! Based on your current stats (127kg, aggressive fat loss goal), I recommend:\n\n1. **Focus on compound movements**: Squats, deadlifts, bench press\n2. **HIIT cardio**: 20-30 minutes after weight training\n3. **Consistency is key**: Your current routine is excellent!\n\nYour Monday workout (Chest + Triceps + HIIT) is perfect for fat burning. Keep it up!`;
+            }
+            
+            // Nutrition related queries
+            if (lowerMessage.includes('food') || lowerMessage.includes('diet') || lowerMessage.includes('eat')) {
+                return `For your aggressive fat loss goal, focus on:\n\n**Eat More**: Lean proteins (chicken, fish, eggs), vegetables, oats\n**Limit**: Rice, roti (max 2 per meal), fruits\n**Avoid**: Sugary drinks, processed foods, fried items\n\nYour current calorie target should be around 2000-2200 calories for fat loss.`;
+            }
+            
+            // Motivation related queries
+            if (lowerMessage.includes('motivation') || lowerMessage.includes('tired') || lowerMessage.includes('lazy')) {
+                return `Remember your WHY! You're transforming your body at 17 - this is the perfect time!\n\n**Quick motivation**: \n- Every workout counts\n- Every healthy meal matters\n- You're stronger than your excuses\n- In 3 months, you'll thank yourself\n\nYour current discipline score is ${appData.scores.discipline}/10 - that's amazing! Keep pushing!`;
+            }
+            
+            // Progress related queries
+            if (lowerMessage.includes('progress') || lowerMessage.includes('weight') || lowerMessage.includes('result')) {
+                const currentWeight = appData.currentWeight;
+                const currentWaist = appData.currentWaist;
+                return `Your current progress:\n\n**Current Stats**: ${currentWeight}kg, ${currentWaist}" waist\n**Target**: 100kg, 40" waist\n\nYou're doing great! With your current routine, you can expect:\n- 2-3kg weight loss per month\n- 1-2" waist reduction per month\n\nKeep tracking your daily data for accurate predictions!`;
+            }
+            
+            // Default responses
+            const defaultResponses = [
+                "I'm here to help! Ask me about workouts, nutrition, or motivation!",
+                "Great question! What specific fitness topic can I help you with?",
+                "You're doing amazing! Keep asking questions to optimize your journey.",
+                "Remember: Consistency over perfection! How can I assist you today?"
+            ];
+            
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+
+        // Elite Mode Functions
+        function activateEliteMode() {
+            const goal = document.getElementById('eliteGoal').value;
+            eliteMode = true;
+            eliteProgress = 0;
+            
+            // Show achievement popup
+            showAchievement(`Elite Mode Activated!`, `You've unlocked the ${goal.toUpperCase()} transformation program! Advanced features enabled.`);
+            
+            // Show elite stats
+            document.getElementById('eliteStats').style.display = 'block';
+            
+            // Update user data
+            appData.eliteMode = {
+                active: true,
+                goal: goal,
+                progress: 0,
+                startDate: new Date().toISOString()
+            };
+            
+            saveData();
+            updateEliteProgress();
+            
+            // Add chatbot message
+            if (chatbotOpen) {
+                addMessage(`Elite Mode ACTIVATED! Your ${goal} transformation program has begun. Let's achieve greatness together!`, 'bot');
+            }
+            
+            showToast('Elite Mode activated! Advanced features unlocked!', 'success');
+        }
+
+        function updateEliteProgress() {
+            if (!eliteMode) return;
+            
+            // Calculate progress based on various factors
+            const avgScore = (appData.scores.diet + appData.scores.workout + appData.scores.discipline) / 3;
+            const daysActive = appData.dailyData.length;
+            
+            eliteProgress = Math.min(100, (avgScore * 10) + (daysActive * 2));
+            
+            // Update UI
+            document.getElementById('eliteProgress').style.width = `${eliteProgress}%`;
+            document.getElementById('eliteProgressText').textContent = `${Math.round(eliteProgress)}%`;
+            
+            // Check for achievements
+            checkEliteAchievements();
+        }
+
+        function checkEliteAchievements() {
+            const achievements = [
+                { threshold: 25, title: "Elite Beginner", description: "You've started your elite journey!" },
+                { threshold: 50, title: "Elite Warrior", description: "Halfway to elite status!" },
+                { threshold: 75, title: "Elite Champion", description: "You're almost there!" },
+                { threshold: 100, title: "Elite Legend", description: "You've achieved elite status!" }
+            ];
+            
+            achievements.forEach(achievement => {
+                if (eliteProgress >= achievement.threshold && !appData.eliteMode?.achievements?.includes(achievement.title)) {
+                    showAchievement(achievement.title, achievement.description);
+                    
+                    // Track achievement
+                    if (!appData.eliteMode.achievements) appData.eliteMode.achievements = [];
+                    appData.eliteMode.achievements.push(achievement.title);
+                    saveData();
+                }
+            });
+        }
+
+        function showAchievement(title, description) {
+            document.getElementById('achievementDescription').textContent = description;
+            document.querySelector('.achievement-title').textContent = title;
+            document.getElementById('achievementPopup').style.display = 'block';
+        }
+
+        function closeAchievement() {
+            document.getElementById('achievementPopup').style.display = 'none';
+        }
+
+        // Update existing functions to include elite progress
+        const eliteUpdateUI = updateUI;
+        updateUI = function() {
+            eliteUpdateUI();
+            if (eliteMode) {
+                updateEliteProgress();
+            }
+        };
+
+        const eliteSaveDailyData = saveDailyData;
+        saveDailyData = function() {
+            eliteSaveDailyData();
+            if (eliteMode) {
+                updateEliteProgress();
+            }
+        };
+
+        const eliteUpdateChecklist = updateChecklist;
+        updateChecklist = function() {
+            eliteUpdateChecklist();
+            if (eliteMode) {
+                updateEliteProgress();
+            }
+        };
+
+        // Challenge Mode Functions
+        let currentChallenge = 'warrior';
+
+        function selectChallenge(mode) {
+            // Remove active class from all modes
+            document.querySelectorAll('.challenge-mode').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Add active class to selected mode
+            event.currentTarget.classList.add('active');
+            
+            currentChallenge = mode;
+            
+            // Update difficulty based on mode
+            const challengeSettings = {
+                beginner: { multiplier: 0.8, name: 'Beginner Mode' },
+                warrior: { multiplier: 1.0, name: 'Warrior Mode' },
+                beast: { multiplier: 1.3, name: 'Beast Mode' },
+                legend: { multiplier: 1.5, name: 'Legend Mode' }
+            };
+            
+            const settings = challengeSettings[mode];
+            appData.challengeMode = settings;
+            
+            // Show notification
+            showToast(`${settings.name} activated! Difficulty multiplier: ${settings.multiplier}x`, 'success');
+            
+            // Update chatbot
+            if (chatbotOpen) {
+                addMessage(`${settings.name} activated! Your workout intensity has been adjusted. Let's crush these goals!`, 'bot');
+            }
+            
+            saveData();
+            updateProgressGraph();
+        }
+
+        // Advanced Progress Graph Functions
+        function updateProgressGraph() {
+            const svg = document.getElementById('progressSvg');
+            if (!svg) return;
+            
+            const graphLine = svg.querySelector('.graph-line');
+            const graphArea = svg.querySelector('.graph-area');
+            const graphPoints = document.getElementById('graphPoints');
+            
+            const width = svg.clientWidth || 400;
+            const height = svg.clientHeight || 250;
+            const padding = 20;
+            
+            // Use real data if available, otherwise show placeholder
+            let data = [];
+            
+            if (appData.dailyData.length >= 2) {
+                // Use real daily data
+                data = appData.dailyData.map((entry, index) => ({
+                    day: index + 1,
+                    weight: entry.weight,
+                    date: entry.date
+                }));
+            } else if (appData.profile && appData.currentWeight) {
+                // Generate sample data from current weight
+                const days = 30;
+                let currentWeight = appData.currentWeight;
+                
+                for (let i = 0; i < days; i++) {
+                    data.push({
+                        day: i + 1,
+                        weight: currentWeight - (i * 0.1) + (Math.random() * 0.5 - 0.25),
+                        date: `Day ${i + 1}`
+                    });
+                }
+            } else {
+                // Show empty graph with message
+                if (graphLine) graphLine.setAttribute('d', '');
+                if (graphArea) graphArea.setAttribute('d', '');
+                if (graphPoints) graphPoints.innerHTML = '';
+                
+                // Add "No Data" text
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', width / 2);
+                text.setAttribute('y', height / 2);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('fill', 'var(--text-secondary)');
+                text.setAttribute('font-size', '14');
+                text.textContent = 'No data yet - Start tracking to see progress';
+                
+                if (graphPoints) {
+                    graphPoints.innerHTML = '';
+                    graphPoints.appendChild(text);
+                }
+                return;
+            }
+            
+            // Calculate scales
+            const weights = data.map(d => d.weight);
+            const minWeight = Math.min(...weights);
+            const maxWeight = Math.max(...weights);
+            const weightRange = maxWeight - minWeight || 1;
+            
+            const xScale = (width - 2 * padding) / Math.max(data.length - 1, 1);
+            const yScale = (height - 2 * padding) / weightRange;
+            
+            // Create path data
+            let linePath = `M ${padding} ${height - padding - (data[0].weight - minWeight) * yScale}`;
+            let areaPath = linePath;
+            
+            for (let i = 1; i < data.length; i++) {
+                const x = padding + i * xScale;
+                const y = height - padding - (data[i].weight - minWeight) * yScale;
+                linePath += ` L ${x} ${y}`;
+                areaPath += ` L ${x} ${y}`;
+            }
+            
+            // Complete area path
+            areaPath += ` L ${width - padding} ${height - padding} L ${padding} ${height - padding} Z`;
+            
+            // Update paths
+            if (graphLine) {
+                graphLine.setAttribute('d', linePath);
+                graphLine.style.stroke = 'var(--accent-bright)';
+                graphLine.style.strokeWidth = '3';
+                graphLine.style.fill = 'none';
+                graphLine.style.filter = 'drop-shadow(0 0 10px rgba(50, 130, 184, 0.5))';
+            }
+            
+            if (graphArea) {
+                graphArea.setAttribute('d', areaPath);
+                graphArea.style.fill = 'url(#gradient)';
+                graphArea.style.opacity = '0.3';
+            }
+            
+            // Clear and update points
+            if (graphPoints) {
+                graphPoints.innerHTML = '';
+                
+                data.forEach((point, index) => {
+                    const x = padding + index * xScale;
+                    const y = height - padding - (point.weight - minWeight) * yScale;
+                    
+                    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    circle.setAttribute('cx', x);
+                    circle.setAttribute('cy', y);
+                    circle.setAttribute('r', '4');
+                    circle.classList.add('graph-point');
+                    circle.style.fill = 'var(--accent-bright)';
+                    circle.style.stroke = 'var(--bg-secondary)';
+                    circle.style.strokeWidth = '2';
+                    circle.style.cursor = 'pointer';
+                    circle.style.transition = 'all 0.3s ease';
+                    
+                    // Add hover effect
+                    circle.addEventListener('mouseenter', (e) => {
+                        circle.setAttribute('r', '8');
+                        circle.style.fill = 'var(--success)';
+                        showGraphTooltip(e, point);
+                    });
+                    
+                    circle.addEventListener('mouseleave', () => {
+                        circle.setAttribute('r', '4');
+                        circle.style.fill = 'var(--accent-bright)';
+                    });
+                    
+                    graphPoints.appendChild(circle);
+                });
+            }
+        }
+
+        function showGraphTooltip(event, point) {
+            // Simple tooltip implementation
+            const tooltip = document.createElement('div');
+            tooltip.style.cssText = `
+                position: absolute;
+                background: var(--bg-card);
+                border: 1px solid var(--accent-bright);
+                padding: 8px;
+                border-radius: 5px;
+                font-size: 0.8em;
+                z-index: 1000;
+            `;
+            tooltip.innerHTML = `Day ${point.day}: ${point.weight.toFixed(1)}kg`;
+            
+            document.body.appendChild(tooltip);
+            
+            const rect = event.target.getBoundingClientRect();
+            tooltip.style.left = rect.left + 'px';
+            tooltip.style.top = (rect.top - 40) + 'px';
+            
+            setTimeout(() => {
+                document.body.removeChild(tooltip);
+            }, 2000);
+        }
+
+        // Ring view management
+        let currentRingView = 'daily';
+        
+        function setRingView(view) {
+            currentRingView = view;
+            
+            // Update button styles
+            document.getElementById('dailyViewBtn').style.background = view === 'daily' ? 'var(--accent-bright)' : '';
+            document.getElementById('weeklyViewBtn').style.background = view === 'weekly' ? 'var(--accent-bright)' : '';
+            document.getElementById('monthlyViewBtn').style.background = view === 'monthly' ? 'var(--accent-bright)' : '';
+            
+            // Update label
+            const labels = {
+                daily: 'Showing today\'s progress',
+                weekly: 'Showing this week\'s average',
+                monthly: 'Showing this month\'s average'
+            };
+            document.getElementById('ringViewLabel').textContent = labels[view];
+            
+            // Update rings
+            updateProgressRings();
+        }
+        
+        // Update Progress Rings based on daily task completion
+        function updateProgressRings() {
+            const workoutRing = document.getElementById('workoutRing');
+            const nutritionRing = document.getElementById('nutritionRing');
+            const consistencyRing = document.getElementById('consistencyRing');
+            const goalRing = document.getElementById('goalRing');
+            
+            // Calculate progress based on current view
+            let progress;
+            if (currentRingView === 'daily') {
+                progress = calculateDailyProgress();
+            } else if (currentRingView === 'weekly') {
+                progress = calculateWeeklyProgress();
+            } else {
+                progress = calculateMonthlyProgress();
+            }
+            
+            const rings = [workoutRing, nutritionRing, consistencyRing, goalRing];
+            const texts = ['workoutRingText', 'nutritionRingText', 'consistencyRingText', 'goalRingText'];
+            const details = ['workoutRingDetail', 'nutritionRingDetail', 'consistencyRingDetail', 'goalRingDetail'];
+            
+            rings.forEach((ring, index) => {
+                if (ring) {
+                    const circumference = 2 * Math.PI * 52;
+                    const offset = circumference - (progress[index] / 100) * circumference;
+                    ring.style.strokeDashoffset = offset;
+                    
+                    const textElement = document.getElementById(texts[index]);
+                    if (textElement) {
+                        textElement.textContent = Math.round(progress[index]) + '%';
+                    }
+                    
+                    const detailElement = document.getElementById(details[index]);
+                    if (detailElement) {
+                        if (index === 3) { // Goal Progress
+                            detailElement.textContent = `${Math.round(progress[index])}% complete`;
+                        } else {
+                            const score = Math.round(progress[index] / 10);
+                            detailElement.textContent = `${score}/10 tasks`;
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Real-time ring updates when tasks are checked
+        function updateRingsOnTaskChange() {
+            if (currentRingView === 'daily') {
+                updateProgressRings();
+            }
+        }
+        
+        // Calculate daily progress for rings
+        function calculateDailyProgress() {
+            const today = new Date().toLocaleDateString();
+            const todayScores = appData.dailyScores[today];
+            
+            // If no scores calculated today, check current task status
+            if (!todayScores) {
+                const dietTaskDone = document.getElementById('dietTaskDone')?.checked || false;
+                const workoutTaskDone = document.getElementById('workoutTaskDone')?.checked || false;
+                const stepsTaskDone = document.getElementById('stepsTaskDone')?.checked || false;
+                const swimmingTaskDone = document.getElementById('swimmingTaskDone')?.checked || false;
+                
+                // Calculate current day progress
+                const workoutProgress = (workoutTaskDone ? 5 : 0) + (swimmingTaskDone ? 5 : 0); // 0-10 points
+                const nutritionProgress = dietTaskDone ? 10 : 0; // 0-10 points
+                const consistencyProgress = stepsTaskDone ? 5 : 0; // Base 5 points
+                
+                // Add consistency bonus points
+                const totalTasksCompleted = (dietTaskDone ? 1 : 0) + (workoutTaskDone ? 1 : 0) + (stepsTaskDone ? 1 : 0) + (swimmingTaskDone ? 1 : 0);
+                if (totalTasksCompleted === 4) consistencyProgress += 5;
+                else if (totalTasksCompleted === 3) consistencyProgress += 3;
+                else if (totalTasksCompleted === 2) consistencyProgress += 1;
+                
+                return [
+                    workoutProgress * 10, // Convert to percentage (0-100%)
+                    nutritionProgress * 10,
+                    consistencyProgress * 10,
+                    calculateGoalProgress()
+                ];
+            }
+            
+            // Use today's calculated scores
+            return [
+                todayScores.workout * 10, // Convert to percentage (0-100%)
+                todayScores.diet * 10,
+                todayScores.discipline * 10,
+                calculateGoalProgress()
+            ];
+        }
+        
+        // Calculate weekly average for rings
+        function calculateWeeklyProgress() {
+            const last7Days = [];
+            const today = new Date();
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                const dateString = date.toLocaleDateString();
+                last7Days.push(dateString);
+            }
+            
+            let totalWorkout = 0, totalDiet = 0, totalDiscipline = 0, validDays = 0;
+            
+            last7Days.forEach(date => {
+                const dayScores = appData.dailyScores[date];
+                if (dayScores) {
+                    totalWorkout += dayScores.workout;
+                    totalDiet += dayScores.diet;
+                    totalDiscipline += dayScores.discipline;
+                    validDays++;
+                }
+            });
+            
+            if (validDays === 0) {
+                return [0, 0, 0, calculateGoalProgress()];
+            }
+            
+            return [
+                (totalWorkout / validDays) * 10, // Average to percentage
+                (totalDiet / validDays) * 10,
+                (totalDiscipline / validDays) * 10,
+                calculateGoalProgress()
+            ];
+        }
+        
+        // Calculate monthly average for rings
+        function calculateMonthlyProgress() {
+            const last30Days = [];
+            const today = new Date();
+            
+            for (let i = 29; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                const dateString = date.toLocaleDateString();
+                last30Days.push(dateString);
+            }
+            
+            let totalWorkout = 0, totalDiet = 0, totalDiscipline = 0, validDays = 0;
+            
+            last30Days.forEach(date => {
+                const dayScores = appData.dailyScores[date];
+                if (dayScores) {
+                    totalWorkout += dayScores.workout;
+                    totalDiet += dayScores.diet;
+                    totalDiscipline += dayScores.discipline;
+                    validDays++;
+                }
+            });
+            
+            if (validDays === 0) {
+                return [0, 0, 0, calculateGoalProgress()];
+            }
+            
+            return [
+                (totalWorkout / validDays) * 10, // Average to percentage
+                (totalDiet / validDays) * 10,
+                (totalDiscipline / validDays) * 10,
+                calculateGoalProgress()
+            ];
+        }
+
+        function calculateGoalProgress() {
+            if (!appData.profile || !appData.currentWeight || !appData.profile.weight) return 0;
+            
+            const totalLoss = appData.profile.weight - 100; // Assuming goal weight is 100kg
+            const currentLoss = appData.profile.weight - appData.currentWeight;
+            
+            return totalLoss > 0 ? Math.min(100, (currentLoss / totalLoss) * 100) : 0;
+        }
+
+        // Update Enhanced Charts
+        function updateCharts() {
+            if (appData.dailyData.length === 0) {
+                // Show placeholder values when no data
+                const weightChart = document.getElementById('weightChart');
+                const waistChart = document.getElementById('waistChart');
+                
+                if (weightChart) {
+                    const weightValue = document.getElementById('weightChartValue');
+                    if (weightValue) weightValue.textContent = appData.currentWeight ? `${appData.currentWeight}kg` : '--kg';
+                }
+                
+                if (waistChart) {
+                    const waistValue = document.getElementById('waistChartValue');
+                    if (waistValue) waistValue.textContent = appData.currentWaist ? `${appData.currentWaist}"` : '--"';
+                }
+                return;
+            }
+
+            const latest = appData.dailyData[appData.dailyData.length - 1];
+            const initial = appData.dailyData[0];
+
+            const weightLoss = initial.weight - latest.weight;
+            const waistLoss = initial.waist - latest.waist;
+
+            const maxLoss = 10; // Maximum expected loss
+            const weightHeight = Math.min(80, (weightLoss / maxLoss) * 80 + 20);
+            const waistHeight = Math.min(80, (waistLoss / maxLoss) * 80 + 20);
+
+            const weightChart = document.getElementById('weightChart');
+            const waistChart = document.getElementById('waistChart');
+            
+            if (weightChart) {
+                weightChart.style.height = `${weightHeight}%`;
+                const weightValue = document.getElementById('weightChartValue');
+                if (weightValue) weightValue.textContent = `${latest.weight}kg`;
+            }
+            
+            if (waistChart) {
+                waistChart.style.height = `${waistHeight}%`;
+                const waistValue = document.getElementById('waistChartValue');
+                if (waistValue) waistValue.textContent = `${latest.waist}"`;
+            }
+            
+            // Update progress bar
+            const goalProgress = calculateGoalProgress();
+            const progressBar = document.getElementById('goalProgress');
+            if (progressBar) {
+                progressBar.style.width = `${goalProgress}%`;
+                progressBar.textContent = `${Math.round(goalProgress)}% to Goal`;
+            }
+            
+            // Update progress graph
+            updateProgressGraph();
+            
+            // Update progress rings
+            updateProgressRings();
+        }
+
+        // Update Enhanced UI
+        const chartUpdateUI = updateUI;
+        updateUI = function() {
+            chartUpdateUI();
+            updateProfileDisplay();
+            updateStatsDisplay();
+            updateCharts();
+            updateProgressRings();
+            updatePredictions();
+            updateLeaderboard();
+            if (eliteMode) {
+                updateEliteProgress();
+            }
+        };
+
+        // Update predictions based on real data
+        function updatePredictions() {
+            const predictionText = document.getElementById('predictionText');
+            
+            if (appData.dailyData.length < 3) {
+                predictionText.innerHTML = `
+                    <strong>After 7 days:</strong> Weight: -- kg, Waist: -- inches<br>
+                    <strong>After 30 days:</strong> Weight: -- kg, Waist: -- inches<br>
+                    <small>Track at least 3 days to see predictions</small>
+                `;
+                return;
+            }
+            
+            const avgScore = (appData.scores.diet + appData.scores.workout + appData.scores.discipline) / 3;
+            let weeklyLoss = 0.5;
+            
+            if (avgScore >= 8) weeklyLoss = 1.2;
+            else if (avgScore >= 6) weeklyLoss = 0.8;
+            else if (avgScore >= 4) weeklyLoss = 0.5;
+            else weeklyLoss = 0.2;
+            
+            const currentWeight = appData.currentWeight || appData.profile.weight;
+            const currentWaist = appData.currentWaist || appData.profile.waist;
+            
+            const weight7Days = currentWeight - (weeklyLoss / 7);
+            const weight30Days = currentWeight - (weeklyLoss * 4);
+            const waist7Days = currentWaist - (weeklyLoss * 0.4 / 7);
+            const waist30Days = currentWaist - (weeklyLoss * 4 * 0.4);
+            
+            predictionText.innerHTML = `
+                <strong>After 7 days:</strong> Weight: ${weight7Days.toFixed(1)} kg, Waist: ${waist7Days.toFixed(1)} inches<br>
+                <strong>After 30 days:</strong> Weight: ${weight30Days.toFixed(1)} kg, Waist: ${waist30Days.toFixed(1)} inches<br>
+                <small>Based on your current performance</small>
+            `;
+        }
+
+        // Update leaderboard
+        function updateLeaderboard() {
+            const leaderboard = document.getElementById('leaderboard');
+            const userPoints = appData.stats.totalPoints;
+            
+            if (userPoints === 0) {
+                leaderboard.innerHTML = `
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">--</div>
+                        <div class="leaderboard-name">Start tracking to see your rank</div>
+                        <div class="leaderboard-score">0 pts</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Create mock leaderboard with user at top
+            const mockUsers = [
+                { name: 'You', score: userPoints, rank: 1, class: 'gold' },
+                { name: 'Alex Champion', score: Math.max(0, userPoints - 70), rank: 2, class: 'silver' },
+                { name: 'Sarah Fit', score: Math.max(0, userPoints - 155), rank: 3, class: 'bronze' },
+                { name: 'Mike Strong', score: Math.max(0, userPoints - 270), rank: 4, class: '' },
+                { name: 'Emma Power', score: Math.max(0, userPoints - 355), rank: 5, class: '' }
+            ];
+            
+            leaderboard.innerHTML = mockUsers.map(user => `
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank ${user.class}">${user.rank}</div>
+                    <div class="leaderboard-name">${user.name}</div>
+                    <div class="leaderboard-score">${user.score.toLocaleString()} pts</div>
+                </div>
+            `).join('');
+        }
+
+        // Manual Challenges Functions
+        function createManualChallenge() {
+            const name = document.getElementById('challengeName').value.trim();
+            const description = document.getElementById('challengeDescription').value.trim();
+            const duration = parseInt(document.getElementById('challengeDuration').value);
+            const difficulty = document.getElementById('challengeDifficulty').value;
+            
+            if (!name || !description) {
+                showToast('Please fill in all challenge fields', 'warning');
+                return;
+            }
+            
+            const challenge = {
+                id: Date.now(),
+                name: name,
+                description: description,
+                duration: duration,
+                difficulty: difficulty,
+                startDate: new Date().toISOString(),
+                endDate: new Date(Date.now() + (duration * 24 * 60 * 60 * 1000)).toISOString(),
+                completed: false,
+                progress: 0
+            };
+            
+            appData.manualChallenges.push(challenge);
+            saveData();
+            updateManualChallenges();
+            
+            // Clear form
+            document.getElementById('challengeName').value = '';
+            document.getElementById('challengeDescription').value = '';
+            
+            showToast(`Challenge "${name}" created successfully!`, 'success');
+            
+            // Update chatbot
+            if (chatbotOpen) {
+                addMessage(`New challenge created: "${name}". ${duration} days of ${difficulty} difficulty. You can do this!`, 'bot');
+            }
+        }
+        
+        function updateManualChallenges() {
+            const container = document.getElementById('manualChallenges');
+            
+            if (appData.manualChallenges.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: var(--text-secondary); padding: 20px;">
+                        No active challenges. Create your first challenge above!
+                    </div>
+                `;
+                return;
+            }
+            
+            const challengesHTML = appData.manualChallenges.map(challenge => {
+                const daysLeft = Math.ceil((new Date(challenge.endDate) - new Date()) / (1000 * 60 * 60 * 24));
+                const progress = calculateChallengeProgress(challenge);
+                const difficultyClass = `difficulty-${challenge.difficulty}`;
+                const statusIcon = challenge.completed ? ' completed' : '';
+                
+                return `
+                    <div class="challenge-item" style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; padding: 15px; margin-bottom: 15px; ${challenge.completed ? 'opacity: 0.7;' : ''}">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                            <div style="flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+                                    <h5 style="color: var(--accent-bright); margin: 0;">${challenge.name}</h5>
+                                    <span class="challenge-difficulty ${difficultyClass}" style="font-size: 0.7em;">${challenge.difficulty.toUpperCase()}</span>
+                                    ${challenge.completed ? '<span style="color: var(--success);"> COMPLETED</span>' : ''}
+                                </div>
+                                <p style="color: var(--text-secondary); margin: 0; font-size: 0.9em;">${challenge.description}</p>
+                            </div>
+                            <div style="display: flex; gap: 5px;">
+                                <button class="btn btn-warning" onclick="completeChallenge(${challenge.id})" style="padding: 5px 10px; font-size: 0.8em;" ${challenge.completed ? 'disabled' : ''}>
+                                    ${challenge.completed ? 'Done' : 'Complete'}
+                                </button>
+                                <button class="btn btn-danger" onclick="deleteChallenge(${challenge.id})" style="padding: 5px 10px; font-size: 0.8em;">×</button>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8em; color: var(--text-secondary);">
+                            <span>${daysLeft > 0 ? daysLeft + ' days left' : 'Challenge ended'}</span>
+                            <span>Progress: ${Math.round(progress)}%</span>
+                        </div>
+                        <div class="progress-bar" style="margin-top: 8px;">
+                            <div class="progress-fill" style="width: ${progress}%; background: ${challenge.completed ? 'var(--success)' : 'var(--accent-bright)'};">
+                                ${Math.round(progress)}%
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = challengesHTML;
+        }
+        
+        function calculateChallengeProgress(challenge) {
+            if (challenge.completed) return 100;
+            
+            const now = new Date();
+            const start = new Date(challenge.startDate);
+            const end = new Date(challenge.endDate);
+            
+            if (now >= end) return 100;
+            
+            const totalDuration = end - start;
+            const elapsed = now - start;
+            
+            return Math.min(100, (elapsed / totalDuration) * 100);
+        }
+        
+        function completeChallenge(challengeId) {
+            const challenge = appData.manualChallenges.find(c => c.id === challengeId);
+            if (!challenge || challenge.completed) return;
+            
+            challenge.completed = true;
+            challenge.progress = 100;
+            
+            // Award points based on difficulty and duration
+            const difficultyPoints = {
+                easy: 50,
+                medium: 100,
+                hard: 200,
+                extreme: 500
+            };
+            
+            const durationMultiplier = challenge.duration / 7; // Weekly multiplier
+            const points = Math.round(difficultyPoints[challenge.difficulty] * durationMultiplier);
+            
+            appData.stats.totalPoints += points;
+            appData.stats.achievements++;
+            
+            saveData();
+            updateManualChallenges();
+            updateStatsDisplay();
+            updateLeaderboard();
+            
+            showToast(`Challenge completed! +${points} points earned!`, 'success');
+            showAchievement('Challenge Master', `You completed "${challenge.name}" and earned ${points} points!`);
+            
+            // Update chatbot
+            if (chatbotOpen) {
+                addMessage(`Congratulations! You completed the "${challenge.name}" challenge! You earned ${points} points. Keep up the amazing work!`, 'bot');
+            }
+        }
+        
+        function deleteChallenge(challengeId) {
+            if (!confirm('Are you sure you want to delete this challenge?')) return;
+            
+            appData.manualChallenges = appData.manualChallenges.filter(c => c.id !== challengeId);
+            saveData();
+            updateManualChallenges();
+            
+            showToast('Challenge deleted', 'success');
+        }
+        
+        // Check for expired challenges daily
+        function checkExpiredChallenges() {
+            const now = new Date();
+            let hasExpired = false;
+            
+            appData.manualChallenges.forEach(challenge => {
+                if (!challenge.completed && new Date(challenge.endDate) < now) {
+                    challenge.completed = true;
+                    challenge.progress = 100;
+                    hasExpired = true;
+                }
+            });
+            
+            if (hasExpired) {
+                saveData();
+                updateManualChallenges();
+                showToast('Some challenges have expired. Check your active challenges!', 'warning');
+            }
+        }
+        
+        // Load today's scores on UI update
+        function loadTodayScores() {
+            const today = new Date().toLocaleDateString();
+            const todayScores = appData.dailyScores[today];
+            
+            if (todayScores) {
+                // Load today's scores into appData
+                appData.scores.diet = todayScores.diet;
+                appData.scores.workout = todayScores.workout;
+                appData.scores.discipline = todayScores.discipline;
+                
+                // Update display
+                updateScores();
+                document.getElementById('totalDailyScore').textContent = `${todayScores.total}/30`;
+                
+                // Check if today's score was already calculated
+                if (todayScores.total > 0) {
+                    // Disable checkboxes if score already calculated today
+                    document.getElementById('dietTaskDone').disabled = true;
+                    document.getElementById('workoutTaskDone').disabled = true;
+                    document.getElementById('stepsTaskDone').disabled = true;
+                    document.getElementById('swimmingTaskDone').disabled = true;
+                    
+                    // Update button text
+                    document.querySelector('button[onclick="calculateDailyScores()"]').textContent = 'Score Already Calculated Today';
+                    document.querySelector('button[onclick="calculateDailyScores()"]').disabled = true;
+                }
+            } else {
+                // Reset for new day
+                resetDailyScoreUI();
+            }
+        }
+        
+        function resetDailyScoreUI() {
+            // Reset checkboxes
+            document.getElementById('dietTaskDone').checked = false;
+            document.getElementById('dietTaskDone').disabled = false;
+            document.getElementById('workoutTaskDone').checked = false;
+            document.getElementById('workoutTaskDone').disabled = false;
+            document.getElementById('stepsTaskDone').checked = false;
+            document.getElementById('stepsTaskDone').disabled = false;
+            document.getElementById('swimmingTaskDone').checked = false;
+            document.getElementById('swimmingTaskDone').disabled = false;
+            
+            // Reset button
+            const scoreButton = document.querySelector('button[onclick="calculateDailyScores()"]');
+            if (scoreButton) {
+                scoreButton.textContent = 'Calculate Today\'s Score';
+                scoreButton.disabled = false;
+            }
+            
+            // Reset total display
+            document.getElementById('totalDailyScore').textContent = '0/30';
+        }
+
+        // Update Enhanced UI to include manual challenges
+        const manualUpdateUI = updateUI;
+        updateUI = function() {
+            manualUpdateUI();
+            updateProfileDisplay();
+            updateStatsDisplay();
+            updateCharts();
+            updateProgressRings();
+            updatePredictions();
+            updateLeaderboard();
+            updateManualChallenges();
+            loadTodayScores(); // Load today's scores
+            if (eliteMode) {
+                updateEliteProgress();
+            }
+        };
+
+        // Motion Tracker Variables
+        let isTracking = false;
+        let stepCount = 0;
+        let lastAcceleration = { x: 0, y: 0, z: 0 };
+        let motionData = [];
+        let trackingStartTime = null;
+        let lastStepTime = 0;
+        let motionGraphCtx = null;
+        let motionAnimationFrame = null;
+
+        // Motion Tracker Functions
+        function toggleMotionTracking() {
+            const button = document.getElementById('startTracking');
+            
+            if (!isTracking) {
+                startMotionTracking();
+                button.textContent = 'Stop Tracking';
+                button.className = 'btn btn-danger';
+            } else {
+                stopMotionTracking();
+                button.textContent = 'Start Tracking';
+                button.className = 'btn btn-success';
+            }
+        }
+
+        function startMotionTracking() {
+            if (!window.DeviceMotionEvent && !window.DeviceOrientationEvent) {
+                showToast('Motion tracking not supported on this device', 'warning');
+                return;
+            }
+
+            isTracking = true;
+            trackingStartTime = Date.now();
+            stepCount = 0;
+            motionData = [];
+            
+            // Request permission for iOS 13+
+            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                DeviceMotionEvent.requestPermission()
+                    .then(response => {
+                        if (response === 'granted') {
+                            initializeMotionSensors();
+                        } else {
+                            showToast('Motion tracking permission denied', 'warning');
+                            stopMotionTracking();
+                        }
+                    })
+                    .catch(console.error);
+            } else {
+                initializeMotionSensors();
+            }
+            
+            updateMotionDisplay();
+            document.getElementById('motionStatus').textContent = 'Active';
+            document.getElementById('motionStatus').style.color = 'var(--success)';
+            
+            // Auto-sync steps with daily tracker
+            const stepsInput = document.getElementById('steps');
+            if (stepsInput) {
+                stepsInput.value = stepCount;
+            }
+            
+            showToast('Motion tracking started! Move your device to track steps.', 'success');
+        }
+
+        function stopMotionTracking() {
+            isTracking = false;
+            
+            if (window.DeviceMotionEvent) {
+                window.removeEventListener('devicemotion', handleMotion);
+            }
+            if (window.DeviceOrientationEvent) {
+                window.removeEventListener('deviceorientation', handleOrientation);
+            }
+            
+            if (motionAnimationFrame) {
+                cancelAnimationFrame(motionAnimationFrame);
+                motionAnimationFrame = null;
+            }
+            
+            document.getElementById('motionStatus').textContent = 'Inactive';
+            document.getElementById('motionStatus').style.color = 'var(--danger)';
+            
+            // Save final step count to daily tracker
+            const stepsInput = document.getElementById('steps');
+            if (stepsInput) {
+                stepsInput.value = stepCount;
+            }
+            
+            // Award points for tracked steps
+            if (stepCount > 0) {
+                const pointsEarned = Math.min(stepCount, 100); // Max 100 points per session
+                appData.stats.totalPoints += pointsEarned;
+                saveData();
+                updateStatsDisplay();
+                updateLeaderboard();
+                
+                showToast(`Motion tracking stopped! ${stepCount} steps tracked. +${pointsEarned} points!`, 'success');
+                
+                // Update chatbot
+                if (chatbotOpen) {
+                    addMessage(`Great job! You tracked ${stepCount} steps. That's ${pointsEarned} points earned! Keep moving!`, 'bot');
+                }
+            } else {
+                showToast('Motion tracking stopped', 'success');
+            }
+        }
+
+        function initializeMotionSensors() {
+            // Add motion event listener
+            window.addEventListener('devicemotion', handleMotion);
+            
+            // Add orientation event listener for better accuracy
+            window.addEventListener('deviceorientation', handleOrientation);
+            
+            // Initialize motion graph
+            const canvas = document.getElementById('motionGraph');
+            if (canvas) {
+                motionGraphCtx = canvas.getContext('2d');
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+            }
+            
+            // Start animation loop for motion graph
+            animateMotionGraph();
+        }
+
+        function handleMotion(event) {
+            if (!isTracking) return;
+            
+            const acceleration = event.accelerationIncludingGravity || event.acceleration;
+            const rotationRate = event.rotationRate;
+            
+            if (!acceleration) return;
+            
+            // Update sensor status indicators
+            updateSensorStatus(acceleration, rotationRate);
+            
+            // Get sensitivity settings
+            const sensitivity = document.getElementById('sensitivitySelect').value;
+            const trackingMode = document.getElementById('trackingMode').value;
+            
+            // Calculate motion magnitude using all axes
+            const magnitude = Math.sqrt(
+                Math.pow(acceleration.x - lastAcceleration.x, 2) +
+                Math.pow(acceleration.y - lastAcceleration.y, 2) +
+                Math.pow(acceleration.z - lastAcceleration.z, 2)
+            );
+            
+            // Enhanced step detection with gyroscope data
+            const rotationMagnitude = rotationRate ? Math.sqrt(
+                Math.pow(rotationRate.alpha || 0, 2) +
+                Math.pow(rotationRate.beta || 0, 2) +
+                Math.pow(rotationRate.gamma || 0, 2)
+            ) : 0;
+            
+            // Dynamic threshold based on sensitivity and mode
+            const thresholds = {
+                low: { walk: 2.0, run: 3.5, general: 1.5, auto: 2.5 },
+                medium: { walk: 1.5, run: 2.8, general: 1.2, auto: 2.0 },
+                high: { walk: 1.0, run: 2.0, general: 0.8, auto: 1.5 },
+                ultra: { walk: 0.7, run: 1.5, general: 0.5, auto: 1.0 }
+            };
+            
+            const intervals = {
+                walk: 400,  // Walking: slower steps
+                run: 250,  // Running: faster steps
+                general: 350, // General: moderate pace
+                auto: 300  // Auto: adaptive
+            };
+            
+            const stepThreshold = thresholds[sensitivity][trackingMode];
+            const minStepInterval = intervals[trackingMode];
+            
+            const currentTime = Date.now();
+            const timeSinceLastStep = currentTime - lastStepTime;
+            
+            // Advanced step detection algorithm
+            const isStepCandidate = magnitude > stepThreshold;
+            const hasRotation = rotationMagnitude > 0.5; // Require some rotation for better accuracy
+            const validInterval = timeSinceLastStep > minStepInterval;
+            
+            // Auto-detect mode: adjust threshold based on motion pattern
+            let adjustedThreshold = stepThreshold;
+            if (trackingMode === 'auto') {
+                const avgMagnitude = motionData.slice(-10).reduce((sum, d) => sum + d.magnitude, 0) / Math.min(motionData.length, 10);
+                if (avgMagnitude > 3.0) {
+                    adjustedThreshold = thresholds[sensitivity].run;
+                } else if (avgMagnitude < 1.5) {
+                    adjustedThreshold = thresholds[sensitivity].walk;
+                }
+            }
+            
+            // Detect step with enhanced criteria
+            if (isStepCandidate && validInterval && (trackingMode === 'general' || hasRotation)) {
+                stepCount++;
+                lastStepTime = currentTime;
+                updateMotionDisplay();
+                
+                // Update steps input in real-time
+                const stepsInput = document.getElementById('steps');
+                if (stepsInput) {
+                    stepsInput.value = stepCount;
+                }
+                
+                // Check steps task checkbox
+                const stepsTaskDone = document.getElementById('stepsTaskDone');
+                if (stepsTaskDone && stepCount >= 10000 && !stepsTaskDone.checked) {
+                    stepsTaskDone.checked = true;
+                    updateRingsOnTaskChange();
+                }
+                
+                // Visual feedback for step detection
+                showStepFeedback();
+            }
+            
+            // Store comprehensive motion data for graph
+            motionData.push({
+                time: currentTime,
+                magnitude: magnitude,
+                rotation: rotationMagnitude,
+                x: acceleration.x,
+                y: acceleration.y,
+                z: acceleration.z,
+                alpha: rotationRate?.alpha || 0,
+                beta: rotationRate?.beta || 0,
+                gamma: rotationRate?.gamma || 0,
+                threshold: adjustedThreshold
+            });
+            
+            // Keep only last 100 data points
+            if (motionData.length > 100) {
+                motionData = motionData.slice(-100);
+            }
+            
+            lastAcceleration = { x: acceleration.x, y: acceleration.y, z: acceleration.z };
+        }
+        
+        function updateSensorStatus(acceleration, rotationRate) {
+            // Update accelerometer status
+            const accelStatus = document.getElementById('accelStatus');
+            if (acceleration && (acceleration.x !== null || acceleration.y !== null || acceleration.z !== null)) {
+                accelStatus.textContent = 'Active';
+                accelStatus.style.color = 'var(--success)';
+            }
+            
+            // Update gyroscope status
+            const gyroStatus = document.getElementById('gyroStatus');
+            if (rotationRate && (rotationRate.alpha !== null || rotationRate.beta !== null || rotationRate.gamma !== null)) {
+                gyroStatus.textContent = 'Active';
+                gyroStatus.style.color = 'var(--success)';
+            }
+            
+            // Update Motion API status
+            const motionApiStatus = document.getElementById('motionApiStatus');
+            motionApiStatus.textContent = 'Active';
+            motionApiStatus.style.color = 'var(--success)';
+            
+            // Update sensitivity level display
+            const sensitivitySelect = document.getElementById('sensitivitySelect');
+            const sensitivityLevel = document.getElementById('sensitivityLevel');
+            sensitivityLevel.textContent = sensitivitySelect.options[sensitivitySelect.selectedIndex].text.replace(' Sensitivity', '');
+        }
+        
+        function showStepFeedback() {
+            // Visual feedback for step detection
+            const stepCountElement = document.getElementById('stepCount');
+            if (stepCountElement) {
+                stepCountElement.style.transform = 'scale(1.2)';
+                stepCountElement.style.transition = 'transform 0.1s ease';
+                setTimeout(() => {
+                    stepCountElement.style.transform = 'scale(1)';
+                }, 100);
+            }
+        }
+
+        function handleOrientation(event) {
+            if (!isTracking) return;
+            
+            // Use orientation data to improve step detection
+            const alpha = event.alpha; // Z-axis
+            const beta = event.beta;   // X-axis
+            const gamma = event.gamma; // Y-axis
+            
+            // Store orientation data for enhanced step detection
+            if (motionData.length > 0) {
+                motionData[motionData.length - 1].orientation = { alpha, beta, gamma };
+            }
+        }
+
+        function updateMotionDisplay() {
+            document.getElementById('stepCount').textContent = stepCount.toLocaleString();
+            
+            // Calculate distance (average step length = 0.762 meters)
+            const distance = (stepCount * 0.762) / 1000; // Convert to km
+            document.getElementById('distanceTracked').textContent = distance.toFixed(2) + ' km';
+            
+            // Calculate calories (average 0.04 calories per step)
+            const calories = Math.round(stepCount * 0.04);
+            document.getElementById('caloriesBurned').textContent = calories + ' cal';
+            
+            // Calculate active time
+            if (trackingStartTime) {
+                const activeMinutes = Math.floor((Date.now() - trackingStartTime) / 60000);
+                const seconds = Math.floor(((Date.now() - trackingStartTime) % 60000) / 1000);
+                document.getElementById('activeTime').textContent = 
+                    `${activeMinutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+            
+            // Calculate average speed
+            if (trackingStartTime && stepCount > 0) {
+                const hoursActive = (Date.now() - trackingStartTime) / 3600000;
+                const avgSpeed = hoursActive > 0 ? distance / hoursActive : 0;
+                document.getElementById('avgSpeed').textContent = avgSpeed.toFixed(1) + ' km/h';
+            }
+        }
+
+        function animateMotionGraph() {
+            if (!isTracking) return;
+            
+            const canvas = document.getElementById('motionGraph');
+            if (!canvas || !motionGraphCtx) return;
+            
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            // Clear canvas
+            motionGraphCtx.fillStyle = 'var(--bg-primary)';
+            motionGraphCtx.fillRect(0, 0, width, height);
+            
+            // Draw motion data
+            if (motionData.length > 1) {
+                motionGraphCtx.strokeStyle = 'var(--accent-bright)';
+                motionGraphCtx.lineWidth = 2;
+                motionGraphCtx.beginPath();
+                
+                motionData.forEach((point, index) => {
+                    const x = (index / 100) * width;
+                    const y = height - (point.magnitude / 10) * height;
+                    
+                    if (index === 0) {
+                        motionGraphCtx.moveTo(x, y);
+                    } else {
+                        motionGraphCtx.lineTo(x, y);
+                    }
+                });
+                
+                motionGraphCtx.stroke();
+                
+                // Draw threshold line
+                motionGraphCtx.strokeStyle = 'var(--warning)';
+                motionGraphCtx.lineWidth = 1;
+                motionGraphCtx.setLineDash([5, 5]);
+                motionGraphCtx.beginPath();
+                motionGraphCtx.moveTo(0, height - (2.5 / 10) * height);
+                motionGraphCtx.lineTo(width, height - (2.5 / 10) * height);
+                motionGraphCtx.stroke();
+                motionGraphCtx.setLineDash([]);
+            }
+            
+            motionAnimationFrame = requestAnimationFrame(animateMotionGraph);
+        }
+
+        function resetStepCounter() {
+            if (isTracking) {
+                stopMotionTracking();
+            }
+            
+            stepCount = 0;
+            motionData = [];
+            trackingStartTime = null;
+            lastStepTime = 0;
+            
+            updateMotionDisplay();
+            
+            // Reset steps input
+            const stepsInput = document.getElementById('steps');
+            if (stepsInput) {
+                stepsInput.value = '';
+            }
+            
+            // Clear motion graph
+            const canvas = document.getElementById('motionGraph');
+            if (canvas && motionGraphCtx) {
+                motionGraphCtx.fillStyle = 'var(--bg-primary)';
+                motionGraphCtx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            
+            showToast('Step counter reset', 'success');
+        }
+
+        // Initialize elite mode if already active
+        window.addEventListener('load', () => {
+            loadData();
+            
+            if (appData.eliteMode?.active) {
+                eliteMode = true;
+                document.getElementById('eliteStats').style.display = 'block';
+                document.getElementById('eliteGoal').value = appData.eliteMode.goal;
+                updateEliteProgress();
+            }
+            
+            if (appData.challengeMode) {
+                currentChallenge = appData.challengeMode.name.toLowerCase().replace(' mode', '');
+            }
+            
+            // Check for expired challenges
+            checkExpiredChallenges();
+            
+            // Add event listeners for real-time ring updates
+            const taskCheckboxes = ['dietTaskDone', 'workoutTaskDone', 'stepsTaskDone', 'swimmingTaskDone'];
+            taskCheckboxes.forEach(id => {
+                const checkbox = document.getElementById(id);
+                if (checkbox) {
+                    checkbox.addEventListener('change', updateRingsOnTaskChange);
+                }
+            });
+            
+            // Initialize progress graph
+            setTimeout(() => {
+                updateProgressGraph();
+                updateProgressRings();
+            }, 100);
+            
+            const today = new Date().toLocaleDateString();
+            console.log('Fitness Tracker initialized for', today);
+        });
+    </script>
+</body>
+</html>
